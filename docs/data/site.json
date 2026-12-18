@@ -1,0 +1,2364 @@
+{
+ "updated": "2026-12-18",
+ "stages": [
+  {
+   "n": 0,
+   "name": "Setup and novelty check",
+   "status": "done",
+   "note": "Partial overlap found: same test used on blazars and nuclear flares, no hidden-pair search found."
+  },
+  {
+   "n": 1,
+   "name": "Test on known doubles",
+   "status": "running",
+   "note": "Benchmark table built; Gaia data for 163 known targets downloading."
+  },
+  {
+   "n": 2,
+   "name": "Lock the rules (pre-registration)",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "name": "Blind search",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "name": "Check candidates against sharper images",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "name": "Publish",
+   "status": "todo",
+   "note": ""
+  }
+ ],
+ "noise": {
+  "source": "Measured on 3-5 ordinary quasars per bin (notes/dr4_epoch_astrometry_format.md); indicative only",
+  "rows": [
+   {
+    "g": 17,
+    "mas": 0.19
+   },
+   {
+    "g": 18,
+    "mas": 0.35
+   },
+   {
+    "g": 19,
+    "mas": 0.67
+   },
+   {
+    "g": 20,
+    "mas": 1.3
+   }
+  ]
+ },
+ "control_star": {
+  "id": "Gaia DR4 3119477181361693696",
+  "plx_fit": 0.8825,
+  "plx_cat": 0.8832,
+  "plx_cat_err": 0.0073,
+  "p_shift": 0.76
+ },
+ "sensitivity": [
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.5
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.498
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.525
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.51
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.678
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.682
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.752
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.722
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 0.902,
+   "pdet_both_variable": 0.668
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 0.998,
+   "pdet_both_variable": 0.812
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.885
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.858
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.788,
+   "pdet_both_variable": 0.228
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.99,
+   "pdet_both_variable": 0.352
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.49
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.5
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.57,
+   "pdet_both_variable": 0.312
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.952,
+   "pdet_both_variable": 0.58
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.722
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.752
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.115,
+   "pdet_both_variable": 0.16
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.492,
+   "pdet_both_variable": 0.425
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.96,
+   "pdet_both_variable": 0.71
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.82
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.288,
+   "pdet_both_variable": 0.088
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.775,
+   "pdet_both_variable": 0.22
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.99,
+   "pdet_both_variable": 0.41
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.445
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.13,
+   "pdet_both_variable": 0.12
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.58,
+   "pdet_both_variable": 0.318
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.958,
+   "pdet_both_variable": 0.532
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.652
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.025,
+   "pdet_both_variable": 0.038
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.11,
+   "pdet_both_variable": 0.13
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.498,
+   "pdet_both_variable": 0.425
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.925,
+   "pdet_both_variable": 0.72
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.05,
+   "pdet_both_variable": 0.042
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.242,
+   "pdet_both_variable": 0.058
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.772,
+   "pdet_both_variable": 0.19
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.985,
+   "pdet_both_variable": 0.378
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.028,
+   "pdet_both_variable": 0.032
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.12,
+   "pdet_both_variable": 0.118
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.582,
+   "pdet_both_variable": 0.335
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.97,
+   "pdet_both_variable": 0.585
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.01,
+   "pdet_both_variable": 0.015
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.028,
+   "pdet_both_variable": 0.03
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.118,
+   "pdet_both_variable": 0.13
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.1,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.485,
+   "pdet_both_variable": 0.378
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.492
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.525
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.5
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.505
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.7
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.78
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.748
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.74
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 0.995,
+   "pdet_both_variable": 0.825
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.855
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.892
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 0.3,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.875
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.992,
+   "pdet_both_variable": 0.428
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.492
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.48
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.505
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.97,
+   "pdet_both_variable": 0.535
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.718
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.702
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.74
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.488,
+   "pdet_both_variable": 0.372
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 0.938,
+   "pdet_both_variable": 0.695
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.812
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 1.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.858
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.818,
+   "pdet_both_variable": 0.215
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.995,
+   "pdet_both_variable": 0.4
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.448
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.452
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.592,
+   "pdet_both_variable": 0.285
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.948,
+   "pdet_both_variable": 0.58
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.998,
+   "pdet_both_variable": 0.702
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.675
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.132,
+   "pdet_both_variable": 0.11
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.465,
+   "pdet_both_variable": 0.42
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 0.945,
+   "pdet_both_variable": 0.71
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 2.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.825
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.29,
+   "pdet_both_variable": 0.072
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.81,
+   "pdet_both_variable": 0.2
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.992,
+   "pdet_both_variable": 0.402
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 1.0,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.465
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.15,
+   "pdet_both_variable": 0.072
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.588,
+   "pdet_both_variable": 0.34
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.958,
+   "pdet_both_variable": 0.532
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.3,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 1.0,
+   "pdet_both_variable": 0.718
+  },
+  {
+   "sep_arcsec": 0.05,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.038,
+   "pdet_both_variable": 0.042
+  },
+  {
+   "sep_arcsec": 0.1,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.132,
+   "pdet_both_variable": 0.125
+  },
+  {
+   "sep_arcsec": 0.2,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.545,
+   "pdet_both_variable": 0.468
+  },
+  {
+   "sep_arcsec": 0.4,
+   "flux_ratio": 0.1,
+   "var_rms_mag": 0.2,
+   "al_noise_mas": 4.0,
+   "pdet_one_variable": 0.942,
+   "pdet_both_variable": 0.68
+  }
+ ],
+ "benchmark": {
+  "n_hubble": 84,
+  "n_hubble_multiple": 45,
+  "n_extra": 79,
+  "n_close": 23,
+  "classes_multiples": [
+   {
+    "label": "star superposition",
+    "n": 38
+   },
+   {
+    "label": "dual",
+    "n": 37
+   },
+   {
+    "label": "candidate star superposition",
+    "n": 15
+   },
+   {
+    "label": "lensed",
+    "n": 14
+   },
+   {
+    "label": "single quasar in pair",
+    "n": 6
+   },
+   {
+    "label": "inconclusive",
+    "n": 5
+   },
+   {
+    "label": "quasar plus unknown",
+    "n": 4
+   },
+   {
+    "label": "star star",
+    "n": 1
+   },
+   {
+    "label": "candidate dual or lensed",
+    "n": 1
+   },
+   {
+    "label": "single",
+    "n": 1
+   },
+   {
+    "label": "candidate dual",
+    "n": 1
+   },
+   {
+    "label": "dual or lensed",
+    "n": 1
+   }
+  ],
+  "rows": [
+   {
+    "name": "J0005+7022",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.7,
+    "g": 18.54,
+    "sep": 0.58,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J0041-7347",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.3,
+    "g": 16.35,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0148-5530",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.1,
+    "g": 18.71,
+    "sep": 0.56,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0239-1905",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.75,
+    "g": 19.11,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0241+7801",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.35,
+    "g": 18.95,
+    "sep": 0.58,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J0242-4538",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.3,
+    "g": 19.16,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0246+6922",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.95,
+    "g": 18.04,
+    "sep": 0.49,
+    "outcome": "multiple",
+    "cls": "star star"
+   },
+   {
+    "name": "J0248-2814",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.9,
+    "g": 18.98,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0249-0021",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.428,
+    "g": 18.71,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0253-2826",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.0,
+    "g": 19.02,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0258+6905",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.1,
+    "g": 18.92,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0259-7353",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.85,
+    "g": 19.11,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0322-5515",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.1,
+    "g": 18.8,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0348-4015",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.4,
+    "g": 19.29,
+    "sep": 0.5,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0455-4456",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.5,
+    "g": 19.98,
+    "sep": 0.56,
+    "outcome": "multiple",
+    "cls": "inconclusive"
+   },
+   {
+    "name": "J0459-0714",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.25,
+    "g": 21.07,
+    "sep": 0.63,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J0536+5038",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.8,
+    "g": 17.86,
+    "sep": 0.32,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J0547-3213",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.3,
+    "g": 19.04,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0553+3740",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.35,
+    "g": 19.12,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0554+5112",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.7,
+    "g": 18.51,
+    "sep": 0.67,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0601-0710",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.95,
+    "g": 19.08,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0607-0648",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.3,
+    "g": 18.1,
+    "sep": 0.25,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0620-0711",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.75,
+    "g": 19.02,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0629-7536",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.3,
+    "g": 19.65,
+    "sep": 0.51,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0748+3146",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.407,
+    "g": 20.25,
+    "sep": 0.53,
+    "outcome": "multiple",
+    "cls": "quasar plus unknown"
+   },
+   {
+    "name": "J0748+1910",
+    "set": "Hubble (Chen+2022)",
+    "z": 3.096,
+    "g": 18.94,
+    "sep": 0.4,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0749+2255",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.166,
+    "g": 18.62,
+    "sep": 0.46,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0749+5058",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.907,
+    "g": 19.06,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0753+4247",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.523,
+    "g": 18.19,
+    "sep": 0.33,
+    "outcome": "multiple",
+    "cls": "quasar plus unknown"
+   },
+   {
+    "name": "J0758+1457",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.568,
+    "g": 19.3,
+    "sep": 0.5,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0804-4435",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.85,
+    "g": 19.2,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0816+4305",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.586,
+    "g": 20.86,
+    "sep": 0.72,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0823+2418",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.811,
+    "g": 18.24,
+    "sep": 0.64,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0841+4825",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.949,
+    "g": 19.3,
+    "sep": 0.46,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0904+3332",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.103,
+    "g": 18.55,
+    "sep": 0.3,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0905+5859",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.386,
+    "g": 18.53,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0918+3512",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.521,
+    "g": 18.77,
+    "sep": 0.18,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0919+6219",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.27,
+    "g": 20.52,
+    "sep": 0.69,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0940+3346",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.784,
+    "g": 19.49,
+    "sep": 0.74,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0956+4254",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.968,
+    "g": 19.01,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1025+4140",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.746,
+    "g": 19.08,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1059-5037",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.25,
+    "g": 18.84,
+    "sep": 0.54,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J1118+2200",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.394,
+    "g": 18.98,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1133+4756",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.984,
+    "g": 18.95,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1227-4912",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.25,
+    "g": 20.3,
+    "sep": 0.5,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J1314-4912",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.29,
+    "g": 19.29,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1326+0639",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.165,
+    "g": 19.07,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1330-1251",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.4,
+    "g": 19.06,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1339-0748",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.6,
+    "g": 19.07,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1355-0842",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.05,
+    "g": 18.84,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1405-0506",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.2,
+    "g": 19.11,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1423-2338",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.15,
+    "g": 18.98,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1510+0221",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.232,
+    "g": 18.94,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1555-0828",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.3,
+    "g": 19.02,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1613-2644",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.1,
+    "g": 19.15,
+    "sep": 0.28,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J1623-0447",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.55,
+    "g": 18.95,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1648+4155",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.393,
+    "g": 18.38,
+    "sep": 0.44,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1649+0812",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.4,
+    "g": 18.32,
+    "sep": 0.59,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1711-1611",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.75,
+    "g": 20.29,
+    "sep": 0.67,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1732-1335",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.292,
+    "g": 19.08,
+    "sep": 0.72,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1755+4229",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.95,
+    "g": 20.44,
+    "sep": 0.59,
+    "outcome": "multiple",
+    "cls": "quasar plus unknown"
+   },
+   {
+    "name": "J1804+3230",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.504,
+    "g": 19.14,
+    "sep": 0.68,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1833-4755",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.65,
+    "g": 19.23,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1845-2322",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.8,
+    "g": 19.03,
+    "sep": 0.66,
+    "outcome": "multiple",
+    "cls": "candidate dual or lensed"
+   },
+   {
+    "name": "J1852+4833",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.48,
+    "g": 19.14,
+    "sep": 0.62,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1857+7048",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.23,
+    "g": 19.53,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1928+6432",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.35,
+    "g": 19.14,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1935-5549",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.55,
+    "g": 19.15,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1937-1632",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.25,
+    "g": 18.97,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1937-1821",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.2,
+    "g": 20.31,
+    "sep": 0.62,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1942-5147",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.65,
+    "g": 19.18,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J1943-0238",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.6,
+    "g": 18.96,
+    "sep": 0.66,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J1948-3412",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.3,
+    "g": 19.15,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J2048+6258",
+    "set": "Hubble (Chen+2022)",
+    "z": 2.5,
+    "g": 20.41,
+    "sep": 0.62,
+    "outcome": "multiple",
+    "cls": "single quasar in pair"
+   },
+   {
+    "name": "J2050-2947",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.75,
+    "g": 20.12,
+    "sep": 0.65,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2122-0026",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.975,
+    "g": 19.89,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "quasar plus unknown"
+   },
+   {
+    "name": "J2154+2856",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.723,
+    "g": 20.35,
+    "sep": 0.68,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2157-5107",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.15,
+    "g": 19.25,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J2218-3322",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.35,
+    "g": 20.66,
+    "sep": null,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J2302-4236",
+    "set": "Hubble (Chen+2022)",
+    "z": 1.0,
+    "g": 19.13,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J2321-1130",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.75,
+    "g": 19.12,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J2324+7917",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.4,
+    "g": 17.0,
+    "sep": 0.49,
+    "outcome": "multiple",
+    "cls": "inconclusive"
+   },
+   {
+    "name": "J2336-4801",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.8,
+    "g": 19.18,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J2351-5034",
+    "set": "Hubble (Chen+2022)",
+    "z": 0.6,
+    "g": 19.28,
+    "sep": null,
+    "outcome": "single",
+    "cls": "single"
+   },
+   {
+    "name": "J0008-3655",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.715,
+    "g": 18.56,
+    "sep": 0.48,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0018-4815",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.104,
+    "g": 19.74,
+    "sep": 0.84,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0025+0750",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 3.107,
+    "g": 20.55,
+    "sep": 0.28,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0109-3529",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.575,
+    "g": 20.45,
+    "sep": 0.69,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0150+0809",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.592,
+    "g": 20.4,
+    "sep": null,
+    "outcome": "multiple",
+    "cls": "inconclusive"
+   },
+   {
+    "name": "J0216+1430",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.977,
+    "g": 19.83,
+    "sep": 0.55,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0300-0532",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.682,
+    "g": 19.98,
+    "sep": 0.47,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0434+0846",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.913,
+    "g": 17.31,
+    "sep": 0.43,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0459-0413",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.277,
+    "g": 20.41,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0533-2303",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.372,
+    "g": 18.05,
+    "sep": 0.32,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0602-3118",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.3,
+    "g": 20.18,
+    "sep": 0.26,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0602-3852",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 3.041,
+    "g": 20.41,
+    "sep": 0.69,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0917-0223",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.287,
+    "g": 19.65,
+    "sep": 0.44,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1245-0908",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.956,
+    "g": 18.54,
+    "sep": 0.46,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1251-2857",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.711,
+    "g": 18.99,
+    "sep": 0.67,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1305-0232",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.373,
+    "g": 18.9,
+    "sep": 0.83,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J1318-0136",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.489,
+    "g": 20.03,
+    "sep": 0.3,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1335+0527",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.954,
+    "g": 19.53,
+    "sep": 0.81,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J1423+1544",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.328,
+    "g": 19.53,
+    "sep": 0.8,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1453+0529",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.826,
+    "g": 19.41,
+    "sep": 0.21,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J1502+0257",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.481,
+    "g": 19.78,
+    "sep": 0.58,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1518+0605",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.99,
+    "g": 20.42,
+    "sep": null,
+    "outcome": "multiple",
+    "cls": "single"
+   },
+   {
+    "name": "J2013-1306",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.24,
+    "g": 20.28,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2018-0351",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.75,
+    "g": 19.83,
+    "sep": 0.73,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2019-2525",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.009,
+    "g": 17.37,
+    "sep": 0.78,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J2054-2900",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.483,
+    "g": 20.06,
+    "sep": 0.71,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2056-1656",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.441,
+    "g": 18.08,
+    "sep": 0.44,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2104-0215",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.997,
+    "g": 19.51,
+    "sep": 0.93,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2117+1057",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 1.607,
+    "g": 19.49,
+    "sep": 0.43,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J2118-1640",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 3.428,
+    "g": 19.57,
+    "sep": 0.54,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2135-2025",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.875,
+    "g": 19.97,
+    "sep": 0.56,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2208-3529",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.515,
+    "g": 19.85,
+    "sep": 0.29,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2211+1310",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 2.604,
+    "g": 19.42,
+    "sep": 0.63,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2301-1906",
+    "set": "arXiv:2610.27086 (ERIS GMP)",
+    "z": 0.816,
+    "g": 19.25,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "candidate dual"
+   },
+   {
+    "name": "J0007+0053",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 0.318,
+    "g": 17.68,
+    "sep": 0.78,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0015-2526",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 0.969,
+    "g": 16.27,
+    "sep": 0.37,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0052-3045",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 1.462,
+    "g": 19.78,
+    "sep": 0.44,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0128-0444",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 1.631,
+    "g": 20.42,
+    "sep": 0.86,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0402-3237",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 1.28,
+    "g": 19.47,
+    "sep": 0.666,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0525-4153",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 2.155,
+    "g": 18.17,
+    "sep": 0.3,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J0545-2236",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 2.488,
+    "g": 19.51,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0840-0529",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 1.393,
+    "g": 18.34,
+    "sep": 0.385,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1059+0622",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 2.199,
+    "g": 17.47,
+    "sep": 0.579,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J2139-4331",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 0.485,
+    "g": 18.57,
+    "sep": 0.82,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2211-0009",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 0.667,
+    "g": 19.26,
+    "sep": 0.56,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J2228-3047",
+    "set": "Scialpi+2024 arXiv:2305.11850",
+    "z": 1.948,
+    "g": 18.19,
+    "sep": 0.377,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0732+3533",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 3.065,
+    "g": 20.31,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "inconclusive"
+   },
+   {
+    "name": "J0812-0040",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.912,
+    "g": 20.36,
+    "sep": 0.66,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J0812+2007",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.48,
+    "g": 20.16,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J0927+3512",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.149,
+    "g": 15.86,
+    "sep": 0.33,
+    "outcome": "multiple",
+    "cls": "inconclusive"
+   },
+   {
+    "name": "J0950+4329",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.77,
+    "g": 17.9,
+    "sep": 0.37,
+    "outcome": "multiple",
+    "cls": "lensed"
+   },
+   {
+    "name": "J1048+4541",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.441,
+    "g": 20.02,
+    "sep": 0.3,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1103+2348",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.441,
+    "g": 20.16,
+    "sep": 0.52,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1318-0136",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 1.486,
+    "g": 20.03,
+    "sep": 0.27,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1510+5959",
+    "set": "Mannucci+2023 arXiv:2305.07396",
+    "z": 2.004,
+    "g": 20.34,
+    "sep": 0.28,
+    "outcome": "multiple",
+    "cls": "candidate star superposition"
+   },
+   {
+    "name": "J1026+6023",
+    "set": "Ciurlo+2023 arXiv:2301.03091",
+    "z": 1.66,
+    "g": null,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "star superposition"
+   },
+   {
+    "name": "J1608+2716 (A-B)",
+    "set": "Ciurlo+2023 arXiv:2301.03091",
+    "z": 2.575,
+    "g": null,
+    "sep": 0.25,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1608+2716 (A-C)",
+    "set": "Ciurlo+2023 arXiv:2301.03091",
+    "z": 2.575,
+    "g": null,
+    "sep": 0.29,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1613+1708",
+    "set": "Ciurlo+2023 arXiv:2301.03091",
+    "z": 1.547,
+    "g": null,
+    "sep": 0.71,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J2335+3201",
+    "set": "Ciurlo+2023 arXiv:2301.03091",
+    "z": 0.904,
+    "g": null,
+    "sep": 0.61,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1327+1036",
+    "set": "Gross+2024 arXiv:2409.16363; Chen+2024 arXiv:2409.16351",
+    "z": 1.904,
+    "g": 19.41,
+    "sep": 0.75,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1225+4831",
+    "set": "Chen+2024 arXiv:2409.16351",
+    "z": 3.09,
+    "g": null,
+    "sep": 0.9,
+    "outcome": "multiple",
+    "cls": "dual or lensed"
+   },
+   {
+    "name": "J0023+0417",
+    "set": "arXiv:2603.03042",
+    "z": 1.333,
+    "g": 21.01,
+    "sep": 8.982,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0058-0259",
+    "set": "arXiv:2603.03042",
+    "z": 1.4,
+    "g": 18.56,
+    "sep": 4.956,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0126+1955",
+    "set": "arXiv:2603.03042",
+    "z": 2.134,
+    "g": 19.62,
+    "sep": 8.373,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0237-0514",
+    "set": "arXiv:2603.03042",
+    "z": 1.514,
+    "g": 20.3,
+    "sep": 10.647,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0751+2545",
+    "set": "arXiv:2603.03042",
+    "z": 1.095,
+    "g": 20.43,
+    "sep": 8.424,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0852+2633",
+    "set": "arXiv:2603.03042",
+    "z": 1.986,
+    "g": 18.89,
+    "sep": 7.723,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J0854+0907",
+    "set": "arXiv:2603.03042",
+    "z": 1.672,
+    "g": 18.96,
+    "sep": 11.255,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1008+0843",
+    "set": "arXiv:2603.03042",
+    "z": 0.968,
+    "g": 19.96,
+    "sep": 1.584,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1048+0950",
+    "set": "arXiv:2603.03042",
+    "z": 1.672,
+    "g": 18.41,
+    "sep": 4.389,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1151+4044",
+    "set": "arXiv:2603.03042",
+    "z": 1.709,
+    "g": 17.76,
+    "sep": 9.561,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1310+0421",
+    "set": "arXiv:2603.03042",
+    "z": 2.119,
+    "g": 20.84,
+    "sep": 9.422,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1510+0847",
+    "set": "arXiv:2603.03042",
+    "z": 1.228,
+    "g": 19.08,
+    "sep": 8.922,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1553+2926",
+    "set": "arXiv:2603.03042",
+    "z": 1.166,
+    "g": 19.6,
+    "sep": 10.067,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1612+1542",
+    "set": "arXiv:2603.03042",
+    "z": 0.878,
+    "g": 19.81,
+    "sep": 9.63,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1613+1616",
+    "set": "arXiv:2603.03042",
+    "z": 2.758,
+    "g": 20.76,
+    "sep": 12.306,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J1729+3156",
+    "set": "arXiv:2603.03042",
+    "z": 1.732,
+    "g": 19.96,
+    "sep": 10.692,
+    "outcome": "multiple",
+    "cls": "dual"
+   },
+   {
+    "name": "J2331+3241",
+    "set": "arXiv:2603.03042",
+    "z": 0.573,
+    "g": 20.02,
+    "sep": 9.317,
+    "outcome": "multiple",
+    "cls": "dual"
+   }
+  ]
+ }
+}

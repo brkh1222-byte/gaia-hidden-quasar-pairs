@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden quasar pairs in Gaia DR4</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--surface:#fff;--text:#191919;--text2:#666;--line:#e3e3e0;--accent:#257de0;--s2:#f47230;--good:#008a17;--cellmax:14,61,126}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--line:#333;--accent:#338ced;--s2:#e76624;--good:#0aac23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.25rem;margin:0 0 4px}
+p{margin:8px 0}.sub{color:var(--text2)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:20px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--text2)}
+a{color:var(--accent)}
+.stages{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.stages li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.75rem;color:var(--text2)}
+.done .dot{background:var(--good);border-color:var(--good);color:#fff}.running .dot{border-color:var(--accent);color:var(--accent);font-weight:700}
+.stages small{color:var(--text2);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid2>*{min-width:0}#heat{overflow-x:auto}.ctl{display:grid;gap:10px;margin-top:10px}.ctl label{display:grid;grid-template-columns:minmax(90px,150px) 1fr 56px;gap:8px;align-items:center;font-size:.9rem}
+.ctl output{font-variant-numeric:tabular-nums;text-align:right;color:var(--text2)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+svg{width:100%;height:auto;display:block}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px}.tile b{font-size:1.5rem;display:block;font-variant-numeric:tabular-nums}.tile span{color:var(--text2);font-size:.85rem}
+.filters{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0;font-size:.9rem}.filters select{font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--text2);font-size:.85rem;text-align:center;padding:4px}
+td.c{text-align:center;padding:12px 4px;border-radius:4px;font-size:.95rem;cursor:default}
+td.rh{color:var(--text2);font-size:.85rem;text-align:right;padding-right:8px;white-space:nowrap}
+.note{font-size:.85rem;color:var(--text2);border-left:3px solid var(--s2);padding-left:10px;margin-top:12px}
+.bars{display:grid;gap:6px;margin-top:12px}.bar{display:grid;grid-template-columns:210px 1fr 40px;gap:8px;align-items:center;font-size:.9rem}
+.bar i{display:block;height:14px;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}.bar b{font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar{grid-template-columns:130px 1fr 34px}}
+#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:.8rem;opacity:0;transition:opacity .1s;max-width:260px;z-index:5}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}
+.scroll{max-height:340px;overflow:auto;margin-top:8px}
+.plain td,.plain th{text-align:left;padding:4px 8px;font-size:.85rem;border-bottom:1px solid var(--line)}.plain{border-spacing:0}
+</style>
+</head>
+<body>
+<main>
+<span class="badge" id="updated">Work in progress</span>
+<h1>Hidden quasar pairs in Gaia DR4</h1>
+<p class="sub">Some quasars that look like one dot are really two objects too close to separate. This project looks for them by testing whether a quasar's position shifts when its brightness changes, using the per-visit positions that Gaia published for the first time in December 2026.</p>
+<p><strong>No search results yet.</strong> The method is still being tested on known cases. Code and notes: <a href="https://github.com/brkh1222-byte/gaia-hidden-quasar-pairs">GitHub repository</a>.</p>
+
+<section>
+<h2>Progress</h2>
+<ul class="stages" id="stages"></ul>
+</section>
+
+<section>
+<h2>How the signal works</h2>
+<p class="sub">Gaia sees the two objects as one blended dot at their brightness-weighted centre. When object A brightens or fades, that centre slides along the line joining them. Move the sliders.</p>
+<div class="grid2">
+<div>
+<svg id="demo" viewBox="0 0 440 210" role="img" aria-label="Diagram of two blended sources and their combined centre of light"></svg>
+</div>
+<div class="ctl">
+<label>Separation <input type="range" id="sep" min="0.02" max="0.4" step="0.01" value="0.1"><output id="sepO"></output></label>
+<label>B's brightness relative to A <input type="range" id="q" min="0.05" max="1" step="0.05" value="1"><output id="qO"></output></label>
+<label>A brightens by <input type="range" id="dm" min="-50" max="50" step="1" value="20"><output id="dmO"></output></label>
+<div class="tiles" style="grid-template-columns:1fr 1fr">
+<div class="tile"><b id="shift">–</b><span>shift of the blended dot</span></div>
+<div class="tile"><b id="cmp">–</b><span>times Gaia's noise per visit at G = 19</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>How precisely Gaia measures faint quasars</h2>
+<p class="sub">Position noise for a single visit, measured on real DR4 data for a few ordinary quasars per brightness bin. Larger G means fainter.</p>
+<div class="tiles" id="noise"></div>
+<p class="note" id="noiseSrc"></p>
+</section>
+
+<section>
+<h2>Simulated detection rate</h2>
+<p class="sub">Share of simulated pairs the test finds while flagging 1% of single objects by mistake. Darker means more are found.</p>
+<div class="filters">
+<label>Companion brightness <select id="fq"></select></label>
+<label>Variability <select id="fv"></select></label>
+<label>What varies <select id="fb"><option value="pdet_one_variable">Only one object</option><option value="pdet_both_variable">Both objects</option></select></label>
+</div>
+<div id="heat"></div>
+<p class="note">Simulated, not Gaia data. Planning assumptions: 80 visits, ideal blending, known noise. Real pairs wider than about 0.1–0.2″ will behave worse than shown.</p>
+</section>
+
+<section>
+<h2>Test set of known cases</h2>
+<p class="sub" id="benchText"></p>
+<div class="bars" id="bars"></div>
+<details><summary>Show all rows as a table</summary><div class="scroll"><table class="plain" id="btable"></table></div></details>
+</section>
+
+<p class="sub" style="margin-top:24px;font-size:.85rem">Data: ESA Gaia DR4 (Gaia Collaboration). Benchmark classifications from Chen et al. 2022, Gross et al. 2024, Chen et al. 2024 and others listed in the repository. Analysis code written with an AI assistant (Claude, Anthropic) under the author's direction.</p>
+</main>
+<div id="tip"></div>
+<script>
+const $=id=>document.getElementById(id), tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+12,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+const fmtMas=v=>v>=10?v.toFixed(0):v.toFixed(1);
+
+// --- explainer ---
+let NOISE19=0.67;
+function demo(){
+  const sep=+$('sep').value,q=+$('q').value,dm=+$('dm').value;
+  const fa0=1,fb=q,fa=1+dm/100;
+  const c0=sep*1000*fb/(fa0+fb), c1=sep*1000*fb/(fa+fb), shift=c1-c0; // mas, measured from A towards B
+  $('sepO').textContent=sep.toFixed(2)+'″';$('qO').textContent=Math.round(q*100)+'%';$('dmO').textContent=(dm>0?'+':'')+dm+'%';
+  $('shift').textContent=fmtMas(Math.abs(shift))+' mas';$('cmp').textContent=(Math.abs(shift)/NOISE19).toFixed(1)+'×';
+  const xA=120,xB=320,y=80,sc=(xB-xA)/(sep*1000);
+  const rA=8+9*Math.sqrt(fa),rB=8+9*Math.sqrt(fb);
+  $('demo').innerHTML=`
+  <line x1="${xA}" y1="${y}" x2="${xB}" y2="${y}" stroke="var(--line)" stroke-width="2"/>
+  <circle cx="${xA}" cy="${y}" r="${rA}" fill="var(--accent)" opacity=".35"/><circle cx="${xA}" cy="${y}" r="4" fill="var(--accent)"/>
+  <circle cx="${xB}" cy="${y}" r="${rB}" fill="var(--s2)" opacity=".35"/><circle cx="${xB}" cy="${y}" r="4" fill="var(--s2)"/>
+  <text x="${xA}" y="${y-34}" text-anchor="middle" fill="var(--text)" font-size="13">A (varies)</text>
+  <text x="${xB}" y="${y-34}" text-anchor="middle" fill="var(--text)" font-size="13">B (steady)</text>
+  <text x="${(xA+xB)/2}" y="${y-8}" text-anchor="middle" fill="var(--text2)" font-size="12">${sep.toFixed(2)}″ apart</text>
+  <line x1="${xA+c0*sc}" y1="${y+36}" x2="${xA+c0*sc}" y2="${y+62}" stroke="var(--text2)" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="${xA+c1*sc}" y1="${y+30}" x2="${xA+c1*sc}" y2="${y+68}" stroke="var(--text)" stroke-width="2"/>
+  <text x="220" y="${y+92}" text-anchor="middle" fill="var(--text)" font-size="13">solid line: blended dot now · dashed: before</text>
+  <text x="220" y="${y+112}" text-anchor="middle" fill="var(--text2)" font-size="12">drawing not to scale between settings · 1 mas = 0.001″</text>`;
+}
+['sep','q','dm'].forEach(i=>$(i).addEventListener('input',demo));
+
+fetch('data/site.json').then(r=>r.json()).then(D=>{
+  $('updated').textContent='Work in progress · updated '+D.updated;
+  // stages
+  $('stages').innerHTML=D.stages.map(s=>`<li class="${s.status}"><span class="dot">${s.status=='done'?'✓':s.n}</span><span><strong>${s.name}</strong> <span class="badge">${{done:'done',running:'in progress',todo:'not started'}[s.status]}</span><small>${s.note}</small></span></li>`).join('');
+  // noise
+  const n19=D.noise.rows.find(r=>r.g==19); if(n19) NOISE19=n19.mas; demo();
+  $('noise').innerHTML=D.noise.rows.map(r=>`<div class="tile"><b>${r.mas} mas</b><span>at G = ${r.g}</span></div>`).join('');
+  $('noiseSrc').textContent=D.noise.source+'. Control check: refitting one ordinary star gave parallax '+D.control_star.plx_fit+' mas against the catalogue value '+D.control_star.plx_cat+' ± '+D.control_star.plx_cat_err+' mas.';
+  // heatmap
+  const S=D.sensitivity,uniq=k=>[...new Set(S.map(r=>r[k]))].sort((a,b)=>a-b);
+  $('fq').innerHTML=uniq('flux_ratio').reverse().map(v=>`<option value="${v}">${Math.round(v*100)}% of the main object</option>`).join('');
+  $('fv').innerHTML=uniq('var_rms_mag').map(v=>`<option value="${v}">${v} mag</option>`).join('');
+  const seps=uniq('sep_arcsec'),noises=uniq('al_noise_mas');
+  function heat(){
+    const q=+$('fq').value,v=+$('fv').value,k=$('fb').value;
+    let h='<table><tr><th></th>'+seps.map(s=>`<th>${s}″ apart</th>`).join('')+'</tr>';
+    for(const n of noises){
+      h+=`<tr><td class="rh">${n} mas noise</td>`;
+      for(const s of seps){const r=S.find(r=>r.sep_arcsec==s&&r.al_noise_mas==n&&r.flux_ratio==q&&r.var_rms_mag==v);const p=r?r[k]:null;
+        const a=p==null?0:0.06+0.94*p;
+        h+=`<td class="c" style="background:rgba(${p>0.55?'14,61,126':'37,125,224'},${a.toFixed(2)});color:${p>0.45?'#fff':'var(--text)'}" data-t="${s}″ apart, ${n} mas noise per visit<br><b>${p==null?'n/a':Math.round(p*100)+'% found'}</b>">${p==null?'–':Math.round(p*100)+'%'}</td>`}
+      h+='</tr>'}
+    $('heat').innerHTML=h+'</table>';
+    document.querySelectorAll('td.c').forEach(td=>{td.onmousemove=e=>showTip(e,td.dataset.t);td.onmouseleave=hideTip});
+  }
+  ['fq','fv','fb'].forEach(i=>$(i).addEventListener('change',heat));heat();
+  // benchmark
+  const B=D.benchmark;
+  $('benchText').textContent=`${B.n_hubble} quasars imaged by Hubble (${B.n_hubble_multiple} turned out to be multiple) plus ${B.n_extra} more systems from other surveys. ${B.n_close} pairs are closer than 0.4″, the ones Gaia most likely sees as a single dot. Bars show what the multiple systems turned out to be.`;
+  const top=B.classes_multiples.slice(0,7),rest=B.classes_multiples.slice(7).reduce((a,c)=>a+c.n,0);if(rest)top.push({label:'other',n:rest});
+  const mx=Math.max(...top.map(c=>c.n));
+  $('bars').innerHTML=top.map(c=>`<div class="bar" data-t="${c.label}: <b>${c.n}</b> systems"><span>${c.label[0].toUpperCase()+c.label.slice(1)}</span><i style="width:${100*c.n/mx}%"></i><b>${c.n}</b></div>`).join('');
+  document.querySelectorAll('.bar').forEach(b=>{b.onmousemove=e=>showTip(e,b.dataset.t);b.onmouseleave=hideTip});
+  $('btable').innerHTML='<tr><th>Name</th><th>Source</th><th>Redshift</th><th>G</th><th>Separation (″)</th><th>Outcome</th><th>Class</th></tr>'+B.rows.map(r=>`<tr><td>${r.name}</td><td>${r.set}</td><td>${r.z??''}</td><td>${r.g??''}</td><td>${r.sep??''}</td><td>${r.outcome}</td><td>${r.cls}</td></tr>`).join('');
+}).catch(e=>{$('updated').textContent='Could not load data: '+e});
+demo();
+</script>
+</body>
+</html>

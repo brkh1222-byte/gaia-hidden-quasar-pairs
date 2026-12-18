@@ -1,0 +1,53 @@
+Real DR4 file: Golden_sample/EpochAstrometryGoldenSample region=71230 (downloaded 18 Dec 2026 from the bulk CDN)
+175 rows (one per FoV transit); file metadata keys: [b'parquet.avro.schema', b'writer.model.name', b'IVOA.VOTable-Parquet.version', b'IVOA.VOTable-Parquet.content']
+sources: 2 transits per source: [86, 89]
+solution_id                  int64      2888461026632663040
+source_id                    int64      4280671415784945408
+transit_id                   int64      27902040347285096
+ra0                          float64    281.25318619256797
+dec0                         float64    4.774361391591546
+agis_source_excess_noise     float32    0.044842944
+obs_time_tcb                 object     [164284218405153625 164284223465032089 164284228321098790
+ 164284233181558779 164284238041687527 164284242901911554
+ 164284247761921332 16428425262207
+obs_time_bary_corr           float32    -1.2483452e+11
+scan_pos_angle               object     [139.5233549  139.52322879 139.52310777 139.52298666 139.52286558
+ 139.52274452 139.52262347 139.52250244 139.52238142 139.5222605 ]
+zeta                         float32    0.39084953
+parallax_factor_al           float32    0.66480994
+parallax_factor_ac           float32    0.7053535
+colour_factor_al             object     [ 7.827414   6.7391167  4.640603   3.1656106  1.638292   1.0570607
+ -0.7770485 -2.3683634 -3.7068505 -4.7700615]
+colour_factor_ac             object     [3.6138196       nan       nan       nan       nan       nan       nan
+       nan       nan       nan]
+nu_eff_used_in_astrometry    float32    1.2549994
+nu_eff_error                 float32    0.0006972047
+centroid_pos_al              object     [-11.83672673 -11.22493056 -12.12910872 -11.33665163 -12.00490825
+ -11.87380603 -10.97237285 -11.57040038 -10.72379081 -12.11765332]
+centroid_pos_ac              object     None
+calculated_pos_ac            object     [3478.84399807   13.76723616   13.76725932   13.7672828    13.76730604
+   13.76732937   13.76735282   13.76737603   13.76739947   13.76742256]
+centroid_pos_error_al        object     [0.7827474  0.40310943 0.33916667 0.32109898 0.32947388 0.35488302
+ 0.3467185  0.34404513 0.34807453 0.354191  ]
+centroid_pos_error_ac        object     None
+used_by_agis_al              object     [False  True  True  True  True  True  True  True  True  True]
+used_by_agis_ac              object     [False None None None None None None None None None]
+transit_acq_flags            int32      8368
+transit_proc_flags           int32      564
+ccd_proc_flags               object     [ 512 8192    0    0    0    0    0    0    0    0]
+multipeak                    bool       False
+blended                      bool       False
+ipd_error_al                 object     [0.7826987  0.3861233  0.32614696 0.3053728  0.31617668 0.33945432
+ 0.33475932 0.3279864  0.3363871  0.34221312]
+ipd_error_ac                 object     [3.4194303       nan       nan       nan       nan       nan       nan
+       nan       nan       nan]
+g_mag                        float32    15.899602
+g_class                      int32      2
+gates                        object     [12  0  0  0  0  0  0  0  0  0]
+source_dist_to_last_ci       object     [      nan 1628.1156  888.1683  141.6912 1396.8771  653.1599 1907.2247
+ 1162.4321  418.4052 1675.4321]
+ac_rate                      float32    0.84537303
+sub_pixel_coord              object     [0.04933929 0.48075104 0.5334854  0.05640411 0.24227142 0.5250931
+ 0.5899124  0.79733276 0.77040863 0.79727936]
+mu                           object     [1636. 1640. 1644. 1648. 1653. 1657. 1661. 1665. 1669. 1673.]
+multipeak frac 0.005714285714285714 blended frac 0.0 g_mag range 14.255188 15.899602

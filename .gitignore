@@ -1,0 +1,16 @@
+data/*
+!data/benchmark/
+data/benchmark/raw/
+!data/control_quasars.csv
+!data/bench_xmatch.csv
+!data/dr4_AdditionalErrorsGfov.csv
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+results/logs/
+paper/*.aux
+paper/*.log
+paper/*.out
+temp_*/

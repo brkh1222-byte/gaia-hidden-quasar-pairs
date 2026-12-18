@@ -1,0 +1,42 @@
+{
+ "thresholds": {
+  "dchi2": 46.46597275631966,
+  "F": 7.591451508646045,
+  "uwe0": 3.1365229997007225,
+  "multipeak_frac": 0.016984834968777878
+ },
+ "n_controls_fitted": 295,
+ "n_bench_fitted": 193,
+ "direction": {
+  "flagged by shift test": {
+   "n": 3,
+   "within30": 1,
+   "median_dpa": 41.749446110473116,
+   "p_binom": 0.7037037037037036
+  },
+  "shift amplitude > 3 sigma": {
+   "n": 6,
+   "within30": 2,
+   "median_dpa": 59.28735620096353,
+   "p_binom": 0.6488340192043893
+  },
+  "all with PA": {
+   "n": 114,
+   "within30": 28,
+   "median_dpa": 58.91313504927089,
+   "p_binom": 0.983494659329779
+  },
+  "flagged, Gaia sees 1": {
+   "n": 1,
+   "within30": 1,
+   "median_dpa": 2.411918035234521,
+   "p_binom": 0.3333333333333333
+  },
+  "flagged, Gaia sees 2+": {
+   "n": 2,
+   "within30": 0,
+   "median_dpa": 50.56493387459571,
+   "p_binom": 1.0
+  }
+ }
+}

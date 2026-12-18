@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "stages": [
   {
    "n": 0,
@@ -11,7 +11,7 @@
    "n": 1,
    "name": "Test on known doubles",
    "status": "running",
-   "note": "Benchmark table built; Gaia data for 163 known targets downloading."
+   "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. Decision on a revised test pending."
   },
   {
    "n": 2,
@@ -2360,5 +2360,63 @@
     "cls": "dual"
    }
   ]
+ },
+ "stage1": {
+  "shift_pairs": {
+   "k": 6,
+   "n": 147
+  },
+  "shift_controls": {
+   "k": 3,
+   "n": 295
+  },
+  "peak_pairs": {
+   "k": 124,
+   "n": 147
+  },
+  "peak_controls": {
+   "k": 3,
+   "n": 295
+  },
+  "resolved": 128,
+  "injection": [
+   {
+    "lever": 2,
+    "found": 0.017,
+    "n": 295
+   },
+   {
+    "lever": 5,
+    "found": 0.095,
+    "n": 295
+   },
+   {
+    "lever": 10,
+    "found": 0.302,
+    "n": 295
+   },
+   {
+    "lever": 20,
+    "found": 0.746,
+    "n": 295
+   },
+   {
+    "lever": 50,
+    "found": 0.983,
+    "n": 295
+   },
+   {
+    "lever": 100,
+    "found": 1.0,
+    "n": 295
+   }
+  ],
+  "best_case": {
+   "name": "J0918+3512",
+   "sep": 0.18,
+   "amp": 63,
+   "amp_err": 7,
+   "pa_offset": 2.4
+  }
  }
 }

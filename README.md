@@ -8,10 +8,10 @@ A search for quasars that look like one object in Gaia but are really two, too c
 
 Gaia sees a close pair as one blended dot at its brightness-weighted centre. When one of the two objects changes brightness, the dot shifts along the line joining them. Gaia DR4 (2 Dec 2026) publishes the position at every visit for the first time, so the shift can be tested directly against the brightness at the same visit ("varstrometry", Shen et al. 2019; Hwang et al. 2020).
 
-## Status (18 Dec 2026): method test in progress, no search results yet
+## Status (19 Dec 2026): first method test did not meet its pass mark, no search results
 
 - Stage 0, setup and novelty check: done. The same per-visit test has been applied to blazars and nuclear flares; no hidden-pair search with it was found (`notes/novelty_check_2026-12-18.md`).
-- Stage 1, test on known doubles: in progress. Benchmark of 163 systems with high-resolution imaging in `data/benchmark/`.
+- Stage 1, test on known doubles: run on 19 Dec, gate not met as written. The position shift test flags 6 of 147 known-pair sources against 3 of 295 ordinary quasars. Gaia DR4 already resolves or double-peak flags almost every known pair (all are 0.18 arcsec or wider), so the benchmark does not cover truly hidden pairs. Signals injected into the real control data are recovered (75% at a 20 mas shift, 98% at 50 mas). Details in `notes/decisions.md`, tables in `results/stage1/`. A revised test for the sub-0.2 arcsec regime is under consideration; no pre-registration exists yet.
 - Stage 2, pre-registration of the search rules: not started. The blind search will not be run before it.
 - Stages 3 to 5, blind search, image checks, paper: not started.
 

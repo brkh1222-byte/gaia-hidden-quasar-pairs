@@ -12,3 +12,51 @@
 - Novelty check: partial overlap (see notes/novelty_check_2026-12-18.md). Per-epoch 1/F
   regression already applied to blazars (Kadlec 2026, Zenodo) and nuclear transients
   (arXiv:2612.10806); no dual/lensed quasar search found.
+
+## 2026-12-19 — Stage 1 outcome: gate NOT met as written
+Data: 246 of 262 benchmark sources have epoch astrometry (the other 16 are faint sources with
+no 5-parameter solution, so DR4 publishes no epochs for them); 191 have >= 25 usable transits.
+295 of 295 control quasars (random CRF4, |b| > 20, G-matched) fitted.
+
+Thresholds were set at the 99th percentile of the controls, then applied to the benchmark
+(`scripts/stage1_gate.py`, tables in `results/stage1/`).
+
+| Sample | n | shift test (dchi2) | permutation p <= 0.01 | excess scatter (uwe0) | double-peak fraction |
+|---|---|---|---|---|---|
+| Control quasars | 295 | 3 | 7 | 3 | 3 |
+| Known singles (Hubble) | 41 | 1 | 2 | 1 | 2 |
+| Known pairs, all fitted sources | 147 | 6 | 5 | 4 | 124 |
+| Known pairs, Gaia lists 1 source | 19 | 1 | 1 | 1 | 5 |
+| Known pairs, sep < 0.4 arcsec | 21 | 4 | 3 | 2 | 20 |
+
+- Gate (>= 30% of known pairs at <= 1% false alarms): shift test finds 6/147 = 4%. NOT MET.
+- Direction test is uninformative: only 3 flagged sources have a published PA.
+- Reason, as far as the data show: 128 of 147 fitted pair sources belong to systems that Gaia
+  DR4 already lists as two or more sources, and 124 of 147 have a non-zero double-peak
+  fraction. Known pairs are almost all >= 0.2 arcsec, where Gaia resolves or half-resolves them
+  and the blended-photocentre model does not apply. 14 of the 19 "Gaia lists 1 source" rows are
+  wide pairs (4-12 arcsec) whose companion is simply outside the 3 arcsec match radius.
+- Only one benchmark source is a close pair that Gaia lists as a single source:
+  J091826.08+351243.1 (0.18 arcsec, candidate star superposition). dchi2 = 1550, shift
+  63 +/- 7 mas at PA 82.7 deg; Hubble PA 260.3 deg, i.e. 2.4 deg from the same axis (opposite
+  sense, which the PA convention allows). uwe0 = 6.4. One object is not a validation.
+- The benchmark is partly circular for the double-peak statistic: many "extra" systems were
+  selected by Gaia multi-peak in the first place.
+- Formal chi2 p-values are not usable: control dchi2 99th percentile is 46 (9.2 expected for
+  2 dof). Permutation p <= 0.01 flags 7/295 controls (2.4%), also above nominal. Thresholds
+  must come from control quasars, as arXiv:2612.07042 warned.
+- Unexplained and not interpreted: over all 114 pair sources with a PA, fitted (mostly
+  noise) directions fall within 30 deg of the published axis less often than chance (28 vs 38).
+
+Injection into real data (`scripts/stage1_inject.py`): shift L*(Fbar/F_i) added to the real
+astrometry of the 295 controls with their real light curves, random direction, same threshold.
+Recovered: L = 2 mas 2%, 5 mas 10%, 10 mas 30%, 20 mas 75%, 50 mas 98%, 100 mas 100%.
+Median direction error of recovered signals 1-4 deg at L >= 10. By brightness at L = 20 mas:
+G < 18.5 98%, 18.5-19.5 88%, 19.5-20.2 60%, fainter 36%. Caveat: assumes ideal linear blending.
+
+Positive control on DR4 VIM stars (45 random VIMF solutions, `data/vim_controls.csv`): epoch
+astrometry downloaded; epoch photometry blocked by archive HTTP 500 on 19 Dec. Pending.
+
+Decision needed from the author: stop, or adopt a revised Stage 1 gate that tests the
+sub-0.2 arcsec regime (injection recovery plus agreement with DR4 VIM solutions) before any
+pre-registration. No pre-registration has been drafted because the gate was not met.

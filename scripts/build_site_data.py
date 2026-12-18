@@ -20,7 +20,7 @@ site = {
     "updated": datetime.date.today().isoformat(),
     "stages": [
         {"n": 0, "name": "Setup and novelty check", "status": "done", "note": "Partial overlap found: same test used on blazars and nuclear flares, no hidden-pair search found."},
-        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Benchmark table built; Gaia data for 163 known targets downloading."},
+        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. Decision on a revised test pending."},
         {"n": 2, "name": "Lock the rules (pre-registration)", "status": "todo", "note": ""},
         {"n": 3, "name": "Blind search", "status": "todo", "note": ""},
         {"n": 4, "name": "Check candidates against sharper images", "status": "todo", "note": ""},
@@ -34,6 +34,18 @@ site = {
                   "classes_multiples": classes(bench[bench.outcome == "multiple"]["cls"]),
                   "rows": json.loads(bench.round(3).to_json(orient="records"))},
 }
+# --- Stage 1 outcome (results/stage1, written by scripts/stage1_gate.py and stage1_inject.py) ---
+S1 = R / "results/stage1"
+if (S1 / "gate_table.csv").exists():
+    g = pd.read_csv(S1 / "gate_table.csv"); inj = pd.read_csv(S1 / "injection_real.csv")
+    def cell(sample, test):
+        r = g[(g["sample"] == sample) & (g["test"] == test)].iloc[0]; return {"k": int(r.flagged), "n": int(r.n)}
+    site["stage1"] = {
+        "shift_pairs": cell("known pairs, all fitted sources", "f_dchi2"), "shift_controls": cell("controls (ordinary quasars)", "f_dchi2"),
+        "peak_pairs": cell("known pairs, all fitted sources", "f_multipeak_frac"), "peak_controls": cell("controls (ordinary quasars)", "f_multipeak_frac"),
+        "resolved": cell("known pairs, Gaia sees 2+ sources", "f_dchi2")["n"],
+        "injection": [{"lever": int(L), "found": round(float(d.det.mean()), 3), "n": int(len(d))} for L, d in inj.groupby("L")],
+        "best_case": {"name": "J0918+3512", "sep": 0.18, "amp": 63, "amp_err": 7, "pa_offset": 2.4}}
 (R / "docs/data/site.json").write_text(json.dumps(site, indent=1))
 print("wrote docs/data/site.json", len(site["sensitivity"]), "sensitivity rows;", len(bench), "benchmark rows")
 print(site["benchmark"]["classes_multiples"])

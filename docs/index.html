@@ -48,11 +48,21 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent)}
 <span class="badge" id="updated">Work in progress</span>
 <h1>Hidden quasar pairs in Gaia DR4</h1>
 <p class="sub">Some quasars that look like one dot are really two objects too close to separate. This project looks for them by testing whether a quasar's position shifts when its brightness changes, using the per-visit positions that Gaia published for the first time in December 2026.</p>
-<p><strong>No search results yet.</strong> The method is still being tested on known cases. Code and notes: <a href="https://github.com/brkh1222-byte/gaia-hidden-quasar-pairs">GitHub repository</a>.</p>
+<p><strong>No search results yet.</strong> The first test on known cases is in and did not meet its pass mark; see the Stage 1 result below. Code and notes: <a href="https://github.com/brkh1222-byte/gaia-hidden-quasar-pairs">GitHub repository</a>.</p>
 
 <section>
 <h2>Progress</h2>
 <ul class="stages" id="stages"></ul>
+</section>
+
+<section id="s1" hidden>
+<h2>Stage 1 result: test on known pairs</h2>
+<p class="sub">The pass mark was to find at least 30% of known pairs while flagging at most 1% of ordinary quasars. The position shift test did not reach it.</p>
+<div class="tiles" id="s1tiles"></div>
+<p id="s1why"></p>
+<h3 style="font-size:1rem;margin:18px 0 0">Fake pair signals added to real quasar data: share recovered</h3>
+<div class="bars" id="s1bars"></div>
+<p class="note">Injected signals, not detections. Each bar is a signal of that size added to the real Gaia measurements of the same ordinary quasars, assuming ideal blending. The shift size is the pair separation times the share of light from the steady object, for example 20 mas is an equal pair 0.04″ apart.</p>
 </section>
 
 <section>
@@ -137,6 +147,11 @@ fetch('data/site.json').then(r=>r.json()).then(D=>{
   $('updated').textContent='Work in progress · updated '+D.updated;
   // stages
   $('stages').innerHTML=D.stages.map(s=>`<li class="${s.status}"><span class="dot">${s.status=='done'?'✓':s.n}</span><span><strong>${s.name}</strong> <span class="badge">${{done:'done',running:'in progress',todo:'not started'}[s.status]}</span><small>${s.note}</small></span></li>`).join('');
+  // stage 1
+  if(D.stage1){const s=D.stage1,pc=o=>(100*o.k/o.n).toFixed(o.k/o.n<0.1?1:0)+'%';$('s1').hidden=false;
+    $('s1tiles').innerHTML=[[s.shift_pairs,'known-pair sources flagged by the position shift test'],[s.shift_controls,'ordinary quasars flagged by the same test'],[s.peak_pairs,'known-pair sources where Gaia itself saw a double peak'],[s.peak_controls,'ordinary quasars with a double peak']].map(([o,l])=>`<div class="tile"><b>${o.k} of ${o.n}</b><span>${pc(o)} · ${l}</span></div>`).join('');
+    $('s1why').innerHTML=`Why: almost every known pair is at least 0.2″ apart, and Gaia DR4 already splits those into two sources or marks them as double-peaked (${s.resolved} of ${s.shift_pairs.n} fitted sources belong to a pair Gaia lists as two or more sources). The known cases therefore say little about pairs that are truly hidden. The one close pair that Gaia lists as a single source, ${s.best_case.name} at ${s.best_case.sep}″, shows a shift of ${s.best_case.amp} ± ${s.best_case.amp_err} mas pointing within ${s.best_case.pa_offset}° of the direction Hubble measured. One object is not a validation.`;
+    $('s1bars').innerHTML=s.injection.map(r=>`<div class="bar" data-t="${r.lever} mas shift: <b>${Math.round(100*r.found)}%</b> of ${r.n} quasars recovered"><span>${r.lever} mas shift</span><i style="width:${100*r.found}%"></i><b>${Math.round(100*r.found)}%</b></div>`).join('')}
   // noise
   const n19=D.noise.rows.find(r=>r.g==19); if(n19) NOISE19=n19.mas; demo();
   $('noise').innerHTML=D.noise.rows.map(r=>`<div class="tile"><b>${r.mas} mas</b><span>at G = ${r.g}</span></div>`).join('');

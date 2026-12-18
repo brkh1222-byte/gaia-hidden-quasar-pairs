@@ -52,11 +52,12 @@ def xmatch():
         done = pd.concat([done] + rows, ignore_index=True); done.to_csv(XM, index=False)
     print("xmatch rows", len(done), "targets", done[["set", "name"]].drop_duplicates().shape[0], "of", len(t))
 
-def epochs(batch=10, rt="EPOCH_ASTROMETRY", OUT=OUT):
+def epochs(batch=10, rt="EPOCH_ASTROMETRY", OUT=OUT, ids=None):
     OUT.mkdir(parents=True, exist_ok=True)
     from astroquery.gaia import Gaia
-    x = pd.read_csv(XM, dtype={"source_id": "Int64"}).dropna(subset=["source_id"])
-    ids = [int(s) for s in x.source_id.unique() if not (OUT / f"{int(s)}.csv").exists()]
+    if ids is None:
+        ids = [int(s) for s in pd.read_csv(XM, dtype={"source_id": "Int64"}).dropna(subset=["source_id"]).source_id.unique()]
+    ids = [i for i in ids if not (OUT / f"{i}.csv").exists()]
     print("to fetch", len(ids), flush=True)
     for i in range(0, len(ids), batch):
         ch = ids[i:i + batch]

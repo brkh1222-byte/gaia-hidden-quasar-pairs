@@ -14,3 +14,4 @@ paper/*.aux
 paper/*.log
 paper/*.out
 temp_*/
+results/stage1/

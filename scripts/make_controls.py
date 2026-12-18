@@ -7,17 +7,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bench_fetch as B
 ROOT = B.ROOT; OUTCSV = ROOT / "data/control_quasars.csv"
 if not OUTCSV.exists():
-    q = ("SELECT TOP 6000 g.source_id, g.ra, g.dec, g.phot_g_mean_mag, g.ruwe, g.astrometric_excess_noise, "
-         "g.ipd_frac_multi_peak, g.parallax, g.parallax_error, g.pmra, g.pmdec "
-         "FROM gaiadr4.gaia_crf4 AS c JOIN gaiadr4.gaia_source AS g ON g.source_id=c.source_id "
-         "WHERE g.random_index < 8000000 AND g.phot_g_mean_mag < 20.7 AND ABS(g.b) > 20")
-    t = None
-    for k in range(8):
-        try:
-            t = B.svc.run_async(q).to_table().to_pandas(); break
-        except Exception as e:
-            print("retry", str(e)[:100], flush=True); time.sleep(60)
-    if t is None: sys.exit("control query failed")
+    # The CRF4 x gaia_source join timed out on the archive (18 Dec 2026), so draw random CRF4 ids from the
+    # local bulk copy (data/bulk/GaiaCrf4) and fetch their gaia_source rows by id.
+    import glob, pyarrow.dataset as ds
+    from astropy.coordinates import SkyCoord
+    crf = ds.dataset(glob.glob(str(ROOT / "data/bulk/GaiaCrf4/data/*.parquet"))).to_table(columns=["source_id", "in_crf4"]).to_pandas()
+    crf = crf[crf.in_crf4.astype(bool)] if crf.in_crf4.dtype != object else crf
+    draw = crf.source_id.sample(4000, random_state=20261218).astype("int64").tolist()
+    parts = []
+    for i in range(0, len(draw), 400):
+        q = ("SELECT source_id, ra, dec, phot_g_mean_mag, ruwe, astrometric_excess_noise, ipd_frac_multi_peak, "
+             "parallax, parallax_error, pmra, pmdec FROM gaiadr4.gaia_source WHERE source_id IN (" + ",".join(map(str, draw[i:i + 400])) + ")")
+        for k in range(6):
+            try:
+                parts.append(B.svc.run_sync(q).to_table().to_pandas()); break
+            except Exception as e:
+                print("retry", str(e)[:100], flush=True); time.sleep(30)
+        print("rows", sum(map(len, parts)), flush=True)
+    if not parts: sys.exit("control query failed")
+    t = pd.concat(parts, ignore_index=True)
+    gb = SkyCoord(t.ra.values, t.dec.values, unit="deg").galactic.b.deg
+    t = t[(abs(gb) > 20) & (t.phot_g_mean_mag < 20.7)]
     t["source_id"] = t.source_id.astype("int64")
     x = pd.read_csv(B.XM, dtype={"source_id": "Int64"}).dropna(subset=["source_id"])
     b = x.sort_values("sep").groupby(["set", "name"]).first().phot_g_mean_mag.dropna().values

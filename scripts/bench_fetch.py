@@ -57,10 +57,14 @@ def epochs(batch=10, rt="EPOCH_ASTROMETRY", OUT=OUT, ids=None):
     from astroquery.gaia import Gaia
     if ids is None:
         ids = [int(s) for s in pd.read_csv(XM, dtype={"source_id": "Int64"}).dropna(subset=["source_id"]).source_id.unique()]
+    import os
+    if os.environ.get("SHARD"):       # "k/n": this worker takes every n-th id, so workers do not overlap
+        k, n = map(int, os.environ["SHARD"].split("/")); ids = ids[k::n]
     ids = [i for i in ids if not (OUT / f"{i}.csv").exists()]
     print("to fetch", len(ids), flush=True)
     for i in range(0, len(ids), batch):
-        ch = ids[i:i + batch]
+        ch = [j for j in ids[i:i + batch] if not (OUT / f"{j}.csv").exists()]
+        if not ch: continue
         for k in range(5):
             try:
                 res = Gaia.load_data(ids=ch, data_release="Gaia DR4", retrieval_type=rt,

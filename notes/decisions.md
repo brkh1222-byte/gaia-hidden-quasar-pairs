@@ -55,7 +55,12 @@ Median direction error of recovered signals 1-4 deg at L >= 10. By brightness at
 G < 18.5 98%, 18.5-19.5 88%, 19.5-20.2 60%, fainter 36%. Caveat: assumes ideal linear blending.
 
 Positive control on DR4 VIM stars (45 random VIMF solutions, `data/vim_controls.csv`): epoch
-astrometry downloaded; epoch photometry blocked by archive HTTP 500 on 19 Dec. Pending.
+all 45 refitted (`scripts/stage1_vim_check.py`, `results/stage1/vim_check.csv`). Our shift vector
+agrees with the catalogue for 45 of 45: median amplitude ratio 1.03, median direction
+difference 1.3 deg (largest 12.8 deg), same sign in every case, correlation 0.999 (RA) and
+1.000 (Dec). Two amplitudes are low (ratios 0.50 and 0.75). This validates the reader, the
+sign convention and the fit on real sub-resolution blends, for bright stars (G 11-15) only;
+it says nothing about faint-quasar systematics.
 
 Decision needed from the author: stop, or adopt a revised Stage 1 gate that tests the
 sub-0.2 arcsec regime (injection recovery plus agreement with DR4 VIM solutions) before any

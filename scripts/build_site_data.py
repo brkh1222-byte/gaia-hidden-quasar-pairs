@@ -20,7 +20,7 @@ site = {
     "updated": datetime.date.today().isoformat(),
     "stages": [
         {"n": 0, "name": "Setup and novelty check", "status": "done", "note": "Partial overlap found: same test used on blazars and nuclear flares, no hidden-pair search found."},
-        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. Decision on a revised test pending."},
+        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 in the whole sky area searched, 5 of them possible hidden pairs. Waiting for Gaia brightness data."},
         {"n": 2, "name": "Lock the rules (pre-registration)", "status": "todo", "note": ""},
         {"n": 3, "name": "Blind search", "status": "todo", "note": ""},
         {"n": 4, "name": "Check candidates against sharper images", "status": "todo", "note": ""},

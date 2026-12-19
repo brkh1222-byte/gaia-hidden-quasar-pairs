@@ -11,7 +11,7 @@
    "n": 1,
    "name": "Test on known doubles",
    "status": "running",
-   "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. Decision on a revised test pending."
+   "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 in the whole sky area searched, 5 of them possible hidden pairs. Waiting for Gaia brightness data."
   },
   {
    "n": 2,

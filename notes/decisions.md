@@ -94,3 +94,12 @@ Rules in `notes/census_rules.md`, approved by the author in advance of the text.
 candidates: 316 pass the Gaia cuts, 14 pass an independent type check, 8 remain away from the Magellanic
 Clouds, 5 of them without a Gaia neighbour. The earlier figures (~3,700, then ~300) were wrong: mostly
 galaxies, then mostly stars.
+
+## 2026-12-19 — Census waiting on the Gaia archive
+- Epoch astrometry received for all 8 census sources and all 300 of Set Q. Epoch photometry: 0 of 308. The
+  DataLink service returns HTTP 500 for every photometry request, including a source whose photometry was
+  downloaded for Stage 1, so the fault is on the server side.
+- `scripts/census_run.py` has not been run and no statistic has been computed for any census or Set Q source.
+- The epoch astrometry files also carry a G magnitude per transit. It is not used instead: the rules fix the
+  Stage 1b test, which uses the epoch photometry fluxes, and no change is allowed after data arrive.
+- Project page corrected: the Stage 1 comparison sources were called ordinary quasars, but 25 of 295 are not.

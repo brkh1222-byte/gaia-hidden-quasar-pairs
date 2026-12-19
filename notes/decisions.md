@@ -103,3 +103,10 @@ galaxies, then mostly stars.
 - The epoch astrometry files also carry a G magnitude per transit. It is not used instead: the rules fix the
   Stage 1b test, which uses the epoch photometry fluxes, and no change is allowed after data arrive.
 - Project page corrected: the Stage 1 comparison sources were called ordinary quasars, but 25 of 295 are not.
+
+## 2026-12-19 — Photometry route changed, before the census test is run
+DataLink still returns HTTP 500 for all epoch photometry. The same DR4 product (epoch_photometry) is also in
+ESA's bulk repository, so `scripts/fetch_phot_bulk.py` reads it from there. Check on 8 sources already held
+from DataLink: every transit and every column used is identical (8 of 8). Only the download route changes;
+the rules, source list and `scripts/census_run.py` are untouched. The script was rehearsed on old Stage 1
+controls standing in for the census sources, to catch crashes; no census statistic has been computed.

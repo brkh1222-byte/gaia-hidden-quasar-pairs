@@ -88,3 +88,9 @@ flagged sources out of those fitted and stays at 4 even if a few of the 400 have
   99th percentile of dchi2 is 16.4, not 46, so the Stage 1 threshold was set too high by the galaxies. Among the 270, the largest
   value of the new statistic is 15.1 (threshold 35), so 0 of 270 are flagged.
 - Any new version needs the author's approval.
+
+## 2026-12-19 — Census of noisy quasars replaces Stage 1b
+Rules in `notes/census_rules.md`, approved by the author in advance of the text. Full search of all 2,569,093
+candidates: 316 pass the Gaia cuts, 14 pass an independent type check, 8 remain away from the Magellanic
+Clouds, 5 of them without a Gaia neighbour. The earlier figures (~3,700, then ~300) were wrong: mostly
+galaxies, then mostly stars.

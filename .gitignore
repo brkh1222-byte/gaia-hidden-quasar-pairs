@@ -17,3 +17,6 @@ temp_*/
 results/stage1/fits_*.partial
 !data/vim_controls.csv
 !data/stage1b_sets.csv
+!data/census_parent.csv
+!data/census_checked.csv
+!data/census_list.csv

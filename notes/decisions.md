@@ -65,3 +65,11 @@ it says nothing about faint-quasar systematics.
 Decision needed from the author: stop, or adopt a revised Stage 1 gate that tests the
 sub-0.2 arcsec regime (injection recovery plus agreement with DR4 VIM solutions) before any
 pre-registration. No pre-registration has been drafted because the gate was not met.
+
+## 2026-12-19 — Gate revised and approved by the author
+Rules in `notes/stage1b_gate.md`, approved before any Stage 1b epoch data were downloaded. Planning
+showed the original search of ~3,000 random quasars would be expected to find ~0.1-0.2 real pairs, so
+the search population is now noisy (RUWE > 1.4) quasars. `scripts/stage1b_test.py dev` reproduces the
+planning numbers on the old controls with new random draws: recovery 43% (planning 41%), 1 of 295
+controls flagged, 5.9 expected finds. Interpretation fixed in the script before the run: mark 2 counts
+flagged sources out of those fitted and stays at 4 even if a few of the 400 have no usable data.

@@ -1,5 +1,11 @@
 # Stage 1b: revised method gate (approved by the author 19 Dec 2026, before any Stage 1b data were downloaded)
 
+> **SUSPENDED 19 Dec 2026, not run.** Set N is not a quasar sample: Gaia classifies 399 of its 400
+> sources as galaxies, most with a false redshift near 4.06. Found from catalogue values after the lists
+> were pushed; the download was stopped with no files received, and no test statistic was computed.
+> The size (~3,700) and yield (6-12 finds) below are therefore wrong. See `notes/decisions.md`.
+> The text below is unchanged from the approved version.
+
 ## Why there is a second gate
 The Stage 1 gate (find >= 30% of known pairs at <= 1% false alarms) was not met: 6 of 147. Nearly all
 known pairs are >= 0.2 arcsec, where Gaia already separates them, so the test did not reach the hidden

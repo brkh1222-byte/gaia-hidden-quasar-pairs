@@ -73,3 +73,18 @@ the search population is now noisy (RUWE > 1.4) quasars. `scripts/stage1b_test.p
 planning numbers on the old controls with new random draws: recovery 43% (planning 41%), 1 of 295
 controls flagged, 5.9 expected finds. Interpretation fixed in the script before the run: mark 2 counts
 flagged sources out of those fitted and stays at 4 even if a few of the 400 have no usable data.
+
+## 2026-12-19 — Stage 1b suspended before any data: the noisy sample is galaxies
+- Set N (RUWE > 1.4, redshift_qsoc > 1, CRF4): 399 of 400 are DSC galaxies; 374 have redshift_qsoc
+  4.00-4.15, a false pile-up. My cuts trusted redshift_qsoc without a class or redshift-quality cut.
+  Set Q (RUWE <= 1.4) is fine: 296 of 300 are DSC quasars.
+- Download stopped with 0 files received. No Stage 1b statistic exists. The gate was neither passed nor failed.
+- Genuine noisy quasars (`scripts/stage1b_population_check.py`; DSC quasar > 0.5, z > 1, 15 < G < 19.5,
+  |b| > 20, |parallax/error| < 5, RUWE > 1.4): none among the ~9,000 such CRF4 quasars sampled; outside
+  CRF4 about 50 with ipd_frac_multi_peak <= 2 (3 sampled) and about 300 with any value (19 sampled).
+  So the approved test, which needs 400, cannot be run on genuine quasars.
+- Consequence for Stage 1: the old controls were also mixed. 270 of 295 are DSC quasars; the 3 flagged by
+  the shift test are all DSC galaxies, and they are also the top 3 in the new statistic. On the 270 the
+  99th percentile of dchi2 is 16.4, not 46, so the Stage 1 threshold was set too high by the galaxies. Among the 270, the largest
+  value of the new statistic is 15.1 (threshold 35), so 0 of 270 are flagged.
+- Any new version needs the author's approval.

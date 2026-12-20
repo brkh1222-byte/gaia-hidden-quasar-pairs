@@ -29,13 +29,13 @@ its 4 hidden verified members are catalogued as extended. It therefore overstate
 | Gaia DR4 source | Note | Outcome |
 |---|---|---|
 | 72072437445357824 | WISE colour only, no spectrum; nothing seen in images | remains |
-| 81281710616540160 | 6 usable G transits; suspected variable star (VSX "CV:"), 241 mJy NVSS radio source | dropped |
+| 81281710616540160 | 6 usable G transits; 241 mJy NVSS radio source, CRATES J0238+1533 in NED, so probably a blazar; VSX lists it as a suspected variable star ("CV:") | dropped |
 | 2447877169671787904 | SDSS J0002-0343, z = 1.39; a census source, already noted there for its scan-angle dependence | remains, not new |
 | 2876570633012282112 | SDSS J0018+3610, z = 2.32, G = 17.5; outside the image survey | remains |
 | 3788189501857105664 | Red (BP-RP = 1.9), no spectrum; Gaia redshift 4.5 unconfirmed | remains |
 | 4804876194319083648 | In the glare of a bright star | dropped |
 
-Gaia's lens table lists no extra component for any of them. SIMBAD was unavailable.
+Gaia's lens table lists no extra component for any of them. SIMBAD was unavailable. NED has a redshift only for J0018+3610 (z = 2.316) among the five checked there (2447877169671787904 was not).
 
 The four that remain meet the rules' wording for "candidate close pair". Since chance alone gives about as many, we do not single out any of
 them as likely. The flag needs at least a minimum number of transits; the rules did not set one, which let in the 6-transit source.

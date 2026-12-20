@@ -28,8 +28,8 @@ Checks on the flagged source, in the fixed order:
    "finds" a second point at 0.4-0.6 arcsec beside all 11 ordinary stars tested nearby, so it is an error of the
    survey's point model and is not used. Separations below about 1 arcsec are not excluded by these images.
    Pan-STARRS and SkyMapper images were not examined; they are shallower and no sharper.
-3. Literature: no entry in Milliquas, VSX, 2MASS or NVSS, no HST or JWST observation, nothing in a web search. SIMBAD and
-   NED were unavailable. No spectrum is known; quasar type rests on Gaia's classifier and the WISE colour (1.03).
+3. Literature: no entry in Milliquas, VSX, 2MASS or NVSS, no HST or JWST observation, nothing in a web search. SIMBAD was
+   unavailable. NED (checked after the first write-up) lists only a UV-to-visible counterpart, WISEA J003935.48-263238.4, without a redshift. No spectrum is known; quasar type rests on Gaia's classifier and the WISE colour (1.03).
 4. Direction in the two halves: 47 deg apart, inside the 60 deg limit.
 
 Under the rules as written the source therefore keeps the label "candidate hidden pair". Section 2 shows that the

@@ -138,3 +138,10 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 
 ## 2026-12-20 — Paper drafted
 `paper/main.tex`, AI-drafted and marked as not yet reviewed by the author. Reports both searches, the failed first gate and the errors found.
+
+## 2026-12-20 — Novelty re-check and NED
+- New and relevant: Marquart 2026 (doi:10.5281/zenodo.25374000) measures pairs of G < 13 stars at 40-250 mas from the scan-angle dependent shape of the DR4
+  epoch images. Same effect, stars only. Now cited. No quasar search of either kind found. Repeat before submission.
+- NED gives no redshift or companion for 2343526055836615168. SIMBAD is still down.
+- Headline numbers in the paper re-derived from the result files; all agree.
+- Idea, not done: fit the epoch images of 2343526055836615168 the same way to measure a separation.

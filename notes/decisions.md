@@ -135,3 +135,6 @@ amplitude in EDR3; Gaia DR4 GravLens, separate detections). Rules in `notes/scan
 ## 2026-12-20 — Scan-direction search run once
 Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met), hidden candidates not worse in images (mark 2 not met),
 6 hidden verified quasars against 4 by chance. No hidden pair claimed.
+
+## 2026-12-20 — Paper drafted
+`paper/main.tex`, AI-drafted and marked as not yet reviewed by the author. Reports both searches, the failed first gate and the errors found.

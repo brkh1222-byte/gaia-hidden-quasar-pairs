@@ -21,6 +21,10 @@ Rules: `notes/scan_rules.md`, public before the search data were downloaded; scr
 So the method does pick out real doubles, but mostly ones Gaia or ground images already separate, and most have no verified quasar.
 For hidden, verified quasars the count (6) is not above chance (4; one-sided p = 0.38 for 6 of 10).
 
+Caveat found afterwards: the opposite-sign group is not pure chance. 10 of its 24 have a Gaia neighbour (1 of 285 ordinary quasars do), and two of
+its 4 hidden verified members are catalogued as extended. It therefore overstates the chance level, and a small number of real hidden pairs among the
+6 is not ruled out.
+
 ## Hand check of the 6
 | Gaia DR4 source | Note | Outcome |
 |---|---|---|

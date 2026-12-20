@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "stages": [
   {
    "n": 0,
@@ -11,7 +11,7 @@
    "n": 1,
    "name": "Test on known doubles",
    "status": "running",
-   "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 sources, one of them later found to be a star. Run on 20 Dec: one flagged, caused by Gaia's scan direction and not by a varying quasar."
+   "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 sources, one of them later found to be a star. Run on 20 Dec: one flagged, caused by Gaia's scan direction and not by a varying quasar. An image test on 21 Dec showed that source is two points 0.12 arcsec apart: a candidate, nature unknown."
   },
   {
    "n": 2,

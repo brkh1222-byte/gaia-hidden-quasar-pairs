@@ -20,7 +20,7 @@ site = {
     "updated": datetime.date.today().isoformat(),
     "stages": [
         {"n": 0, "name": "Setup and novelty check", "status": "done", "note": "Partial overlap found: same test used on blazars and nuclear flares, no hidden-pair search found."},
-        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 sources, one of them later found to be a star. Run on 20 Dec: one flagged, caused by Gaia's scan direction and not by a varying quasar."},
+        {"n": 1, "name": "Test on known doubles", "status": "running", "note": "Run on 19 Dec. The 30% gate was not met as written: Gaia already separates almost every known pair, so the test set does not cover truly hidden pairs. Injected signals are recovered. A revised test was suspended before any data were downloaded, because its noisy sample turned out to be galaxies. It was replaced by a census of noisy quasars: 8 sources, one of them later found to be a star. Run on 20 Dec: one flagged, caused by Gaia's scan direction and not by a varying quasar. An image test on 21 Dec showed that source is two points 0.12 arcsec apart: a candidate, nature unknown."},
         {"n": 2, "name": "Lock the rules (pre-registration)", "status": "todo", "note": ""},
         {"n": 3, "name": "Blind search", "status": "todo", "note": ""},
         {"n": 4, "name": "Check candidates against sharper images", "status": "todo", "note": ""},

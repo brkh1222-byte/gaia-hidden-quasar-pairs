@@ -69,3 +69,5 @@ reason it was flagged is not the one the test was built for, so **we do not clai
 - Gaia DR4 holds very few bright enough, genuine quasars with noisy positions and no listed neighbour: 4 after these cuts.
 - One source, 2343526055836615168, probably has structure that Gaia blends. A spectrum and a sharper image (Hubble or
   adaptive optics) would be needed to say what it is.
+
+**Update, 21 Dec 2026:** the epoch images show that 2343526055836615168 is two points 118 mas apart. See `notes/image_results.md`.

@@ -145,3 +145,9 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - NED gives no redshift or companion for 2343526055836615168. SIMBAD is still down.
 - Headline numbers in the paper re-derived from the result files; all agree.
 - Idea, not done: fit the epoch images of 2343526055836615168 the same way to measure a separation.
+
+## 2026-12-21 — Epoch-image test run once: two points
+- Started at the author's word after a pause. Controls passed and were pushed first (1e42dce); then the target was run once.
+- 2343526055836615168 meets every fixed condition for "two point sources": 118 mas, share 0.39. `notes/image_results.md`.
+- Exploratory: simulated pairs recovered; Gaia spectrum matches quasars at redshift 2.57; a star as the second point is not excluded. Wording stays "candidate".
+- The paper's statement "we find no hidden quasar pair" was changed to fit. SIMBAD still down (page unavailable).

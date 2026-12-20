@@ -126,3 +126,8 @@ controls standing in for the census sources, to catch crashes; no census statist
 ## 2026-12-20 — Scan-direction search: rules fixed before download
 The author asked for both a write-up and a scan-direction search. No earlier search of this kind was found (closest: SQUAB, Wu et al. 2022, arXiv:2203.03197, shape
 amplitude in EDR3; Gaia DR4 GravLens, separate detections). Rules in `notes/scan_rules.md`, thresholds chosen on a random 5% only.
+
+## 2026-12-20 — Where the scan-direction search and the paper stand
+- Search data (95% set) downloading with `scripts/scan_pull.py search` (resumable; rerun the same command if it stopped). When it prints
+  DONE, run `scripts/scan_search.py search` ONCE, then look up hidden candidates by hand as the rules say.
+- No search result has been looked at. The paper is not written; only Figure 1 exists (`paper/fig_scan.py`).

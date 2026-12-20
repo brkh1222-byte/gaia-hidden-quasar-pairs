@@ -120,3 +120,7 @@ controls standing in for the census sources, to catch crashes; no census statist
 - 6430756164669198336 is the star V0544 Pav, so 4 possible hidden pairs, not 5.
 - The Stage 1 example J0918+3512 has the same scan-angle problem.
 - Next step needs the author's decision.
+
+## 2026-12-20 — Scan-direction search: rules fixed before download
+The author asked for both a write-up and a scan-direction search. No earlier search of this kind was found (closest: SQUAB, Ji et al. 2022, shape
+amplitude in EDR3; Gaia DR4 GravLens, separate detections). Rules in `notes/scan_rules.md`, thresholds chosen on a random 5% only.

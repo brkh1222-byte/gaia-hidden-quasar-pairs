@@ -110,3 +110,13 @@ ESA's bulk repository, so `scripts/fetch_phot_bulk.py` reads it from there. Chec
 from DataLink: every transit and every column used is identical (8 of 8). Only the download route changes;
 the rules, source list and `scripts/census_run.py` are untouched. The script was rehearsed on old Stage 1
 controls standing in for the census sources, to catch crashes; no census statistic has been computed.
+
+## 2026-12-20 — Census run once; one source flagged, by a scan-angle effect
+- The bulk route was not needed in the end: it failed overnight when the connection dropped, with 0 files written, and DataLink
+  recovered in the morning. All 308 photometry files used in the census came from DataLink.
+- Result in `notes/census_results.md`. 1 of 8 flagged (2343526055836615168, 49.5), 0 of 296 ordinary quasars. It passes
+  the fixed checks, but an exploratory test shows the flag comes from brightness that follows Gaia's scan direction, so
+  no brightness-linked shift is claimed.
+- 6430756164669198336 is the star V0544 Pav, so 4 possible hidden pairs, not 5.
+- The Stage 1 example J0918+3512 has the same scan-angle problem.
+- Next step needs the author's decision.

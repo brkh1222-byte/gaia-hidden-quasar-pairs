@@ -100,6 +100,8 @@ galaxies, then mostly stars.
   DataLink service returns HTTP 500 for every photometry request, including a source whose photometry was
   downloaded for Stage 1, so the fault is on the server side.
 - `scripts/census_run.py` has not been run and no statistic has been computed for any census or Set Q source.
+- **Correction 20 Dec:** the next two lines are wrong. `g_mag` in the astrometry files is one constant value per source (see
+  the 18 Dec entry), so it could not have replaced the photometry.
 - The epoch astrometry files also carry a G magnitude per transit. It is not used instead: the rules fix the
   Stage 1b test, which uses the epoch photometry fluxes, and no change is allowed after data arrive.
 - Project page corrected: the Stage 1 comparison sources were called ordinary quasars, but 25 of 295 are not.
@@ -122,5 +124,5 @@ controls standing in for the census sources, to catch crashes; no census statist
 - Next step needs the author's decision.
 
 ## 2026-12-20 — Scan-direction search: rules fixed before download
-The author asked for both a write-up and a scan-direction search. No earlier search of this kind was found (closest: SQUAB, Ji et al. 2022, shape
+The author asked for both a write-up and a scan-direction search. No earlier search of this kind was found (closest: SQUAB, Wu et al. 2022, arXiv:2203.03197, shape
 amplitude in EDR3; Gaia DR4 GravLens, separate detections). Rules in `notes/scan_rules.md`, thresholds chosen on a random 5% only.

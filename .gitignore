@@ -21,3 +21,4 @@ results/stage1/fits_*.partial
 !data/census_checked.csv
 !data/census_list.csv
 !data/pair_sets.csv
+results/pairs/parts_*/

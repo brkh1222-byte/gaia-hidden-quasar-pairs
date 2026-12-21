@@ -74,3 +74,8 @@ Sources passing 1 and 3 are "hidden candidates".
 - Set H was chosen with a Gaia number made from the same images, so its pair rate does not apply to quasars in general. Set R's does.
 - Three of 11 known doubles are not clean pairs under this flag (table above), so real pairs can be missed. The flag is not loosened for them.
 - Cost: about 3 s per source to download and 3-6 s to fit on this computer, so roughly two days for 25,000 sources.
+
+## Addition, 21 Dec 2026 (after the calibration download began, before any fit result of a new source was read)
+From the novelty check (`notes/novelty_check_2026-12-21.md`). Check 1 is widened, which can only remove candidates: a clean pair also counts as
+"Gaia already lists a neighbour" if Gaia DR4 has a second entry for it within 2 arcsec in `all_source_astrometry`, `gaia_source_environment`,
+`grav_lens_component`, `optical_pair` or `nss_resolved_pair`. Nothing else is changed.

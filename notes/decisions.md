@@ -151,3 +151,12 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - 2343526055836615168 meets every fixed condition for "two point sources": 118 mas, share 0.39. `notes/image_results.md`.
 - Exploratory: simulated pairs recovered; Gaia spectrum matches quasars at redshift 2.57; a star as the second point is not excluded. Wording stays "candidate".
 - The paper's statement "we find no hidden quasar pair" was changed to fit. SIMBAD still down (page unavailable).
+
+## 2026-12-21 — Blind epoch-image search: rules fixed before download
+- The author chose to run the image fit blind on many quasars. Rules in `notes/pair_rules.md`, approved by the author on a summary and pushed (23d2c42)
+  before any image of a search source was downloaded. Source list `data/pair_sets.csv`: Set H 9,991, Set R 15,000; 1,500 calibration, 23,491 search.
+- New chance control: every source is also fitted with its scan angles shuffled. Rehearsal on the old controls: 8 of 11 doubles are clean pairs with
+  real angles, 0 with shuffled; 0 of 148 ordinary quasars and 0 of 19 galaxies either way.
+- Measured: DataLink gives about 3 s per source with 6 requests at a time; the bulk repository has no epoch images for faint sources.
+- SIMBAD still down (CDS "page unavailable", all mirrors).
+- Order: `pull calib` and `fit calib`, then `report calib` fixes the threshold and is pushed; then `pull search`, `fit search`, `report search` ONCE.

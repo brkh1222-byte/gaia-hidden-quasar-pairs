@@ -1,0 +1,36 @@
+{
+ "listed": 1500,
+ "fitted": 1494,
+ "status": {
+  "ok": 1494,
+  "too few visits": 6
+ },
+ "largest_shuffled_meeting_other_conditions": null,
+ "threshold": 100.0,
+ "clean_real": 4,
+ "clean_shuffled": 0,
+ "by_set": {
+  "H": {
+   "fitted": 494,
+   "clean_real": 4,
+   "clean_shuffled": 0
+  },
+  "R": {
+   "fitted": 1000,
+   "clean_real": 0,
+   "clean_shuffled": 0
+  }
+ },
+ "statistic_percentiles_real": {
+  "50": 2.9236285741605443,
+  "90": 19.32312872405848,
+  "99": 933.6015291885378,
+  "99.9": 2799.7065779832487
+ },
+ "statistic_percentiles_shuffled": {
+  "50": 2.7138222900789595,
+  "90": 15.876510930529523,
+  "99": 248.17424016637946,
+  "99.9": 1183.9533599720571
+ }
+}

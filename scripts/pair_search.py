@@ -46,20 +46,30 @@ def ids(mode):
     s = pd.read_csv(SETS, dtype={"source_id": "int64"}); return [int(i) for i in s[s.calib == (mode == "calib")].source_id]
 
 # ---------------------------------------------------------------- download
-def get(batch):
+def ask(batch):
+    """One request -> header and rows by source. A reply that is cut short (no final newline, or a line without a source id) is asked for again."""
     import requests
     for n in range(10):
         try:
             r = requests.get("https://gea.esac.esa.int/data-server/data", timeout=900, params=dict(RETRIEVAL_TYPE="EPOCH_IMAGE", ID=",".join(map(str, batch)), RELEASE="Gaia DR4", FORMAT="csv", DATA_STRUCTURE="DATAMODEL_GAIA"))
-            if r.ok and r.text.startswith("solution_id"): break
-            if r.ok and not r.text.strip(): L = [""]; break
-            raise ValueError(r.status_code)
+            if r.ok and not r.text.strip(): return "", {}
+            if not (r.ok and r.text.startswith("solution_id") and r.text.endswith("\n")): raise ValueError(r.status_code)
+            L = [l for l in r.text.splitlines(keepends=True) if l.strip()]; rows = {}
+            for l in L[1:]: rows.setdefault(l.split(",", 2)[1], []).append(l)          # IndexError on a broken line -> retry
+            if set(rows) - set(map(str, batch)): raise ValueError("unknown source in reply")
+            return L[0], rows
         except Exception: time.sleep(20 * (n + 1))
-    else: return 0
-    L = r.text.splitlines(keepends=True) if r.text.strip() else [""]
+    return None, None
+def get(batch):
+    head, rows = ask(batch)
+    if head is None: return 0
     for i in batch:
-        rows = [l for l in L[1:] if l.split(",", 2)[1] == str(i)]
-        (IMG / f"{i}.csv").write_text(L[0] + "".join(rows)) if rows else (IMG / f"{i}.none").write_text("")
+        h, r = head, rows.get(str(i))
+        if not r:                                                                # no rows in the batch reply: ask for this source alone before recording "no data"
+            h, one_ = ask([i])
+            if h is None: continue
+            r = one_.get(str(i))
+        (IMG / f"{i}.csv").write_text(h + "".join(r)) if r else (IMG / f"{i}.none").write_text("")
     return len(batch)
 
 def pull(mode):

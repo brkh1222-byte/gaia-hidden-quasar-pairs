@@ -160,3 +160,9 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - Measured: DataLink gives about 3 s per source with 6 requests at a time; the bulk repository has no epoch images for faint sources.
 - SIMBAD still down (CDS "page unavailable", all mirrors).
 - Order: `pull calib` and `fit calib`, then `report calib` fixes the threshold and is pushed; then `pull search`, `fit search`, `report search` ONCE.
+
+## 2026-12-21 — Calibration done; main download restarted once
+- Calibration: T = 100, 4 clean pairs in Set H, 0 in Set R, 0 with shuffled angles; 2 of the 4 removed as low-redshift galaxies (`notes/pair_calibration.md`).
+- The main download stopped after 760 search sources on a reply from the archive that was cut short (my downloader did not expect a broken line). Fixed
+  in `scripts/pair_search.py`: a cut-short reply is asked for again, and a source missing from a reply is asked for alone before "no data" is recorded.
+  All 2,260 files already on disk were checked and are complete. Only the download changed; the fit, the rules and the lists are untouched.

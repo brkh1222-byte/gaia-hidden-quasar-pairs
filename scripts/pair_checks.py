@@ -57,6 +57,7 @@ def milli(a):
     return pd.concat(P).sort_values("_r").drop_duplicates("row").set_index("row").reindex(np.arange(len(a)))
 if __name__ == "__main__":
     d = pd.read_csv(O / ("calib.csv" if MODE == "calib" else "search_flagged.csv"), dtype={"source_id": "int64"}); a = d[d.clean | d.sh_clean].reset_index(drop=True)
+    if not len(a): a.to_csv(O / f"checks_{MODE}.csv", index=False); sys.exit("no flagged source: nothing to check")
     a = pd.concat([a, pd.DataFrame([gaia(s) for s in a.itertuples()]), pd.DataFrame([legacy(s) for s in a.itertuples()])], axis=1); a["w1w2"] = wise(a); m = milli(a)
     a["mq_name"], a["mq_type"], a["mq_z"] = m.Name.astype(str).values, m.Type.astype(str).str.strip().values, pd.to_numeric(m.z, errors="coerce").values
     spec = a.mq_type.str[:1].isin(["Q", "A", "B"]); a["verified"] = np.where(spec, a.mq_z > 0.9, a.w1w2 > 0.6); a["two_peaks"] = a.ipd_frac_multi_peak > 0

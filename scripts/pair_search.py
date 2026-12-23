@@ -5,8 +5,11 @@
   pair_search.py fit calib|search   fit every source, real and shuffled angles (resumable; nothing is printed about the statistic)
   pair_search.py report calib       thresholds from the calibration set -> results/pairs/thresholds.json
   pair_search.py report search      the search result, ONCE -> results/pairs/search_summary.json
+  pair_search.py compare            a second computer only: does its fit of part 1 agree with the first computer's? (prints differences only)
+  pair_search.py inject             completeness: second points added to 200 unflagged Set R sources (after report search)
+Workers: one fewer than the processor count, or the number in the environment variable PAIR_WORKERS.
 """
-import sys, json, time, zlib
+import os, sys, json, time, zlib
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 from pathlib import Path
@@ -17,7 +20,7 @@ SEED, AMP, N_R, N_CAL_H, N_CAL_R = 20261221, 0.2, 15000, 500, 1000          # se
 NMIN, T0, DEXT, DSEP, DPA, FMIN, SEP, RCHI = 30, 100.0, 100.0, 40.0, 15.0, 0.03, (60.0, 500.0), 2.0   # fit and flag
 TARGET = 2343526055836615168
 KEYS = ("n", "dof", "flux", "rchi_point", "rchi_pair", "stat", "sep", "pa", "f", "stat_ext", "smaj", "smin", "pa_ext", "pair_minus_ext")
-_L = None
+_L = None; WORKERS = int(os.environ.get("PAIR_WORKERS", max(1, (os.cpu_count() or 4) - 1)))
 def lsf():
     global _L
     if _L is None: _L = I.LSF(np.load(R / "data/image_lsf.npz")["base"])
@@ -109,11 +112,14 @@ def fit(mode):
         s = pd.read_csv(R / "data/image_sets.csv"); todo = [int(i) for i in s[s.role.isin(["ordinary", "double", "galaxy"])].source_id]
     folder = OLD if mode == "rehearse" else IMG; ch = [todo[j:j + 200] for j in range(0, len(todo), 200)]; t = time.time()
     here = lambda c: all((IMG / f"{i}.csv").exists() or (IMG / f"{i}.none").exists() for i in c)
-    with Pool(9) as P:
-        for k, c in enumerate(ch):
-            if (P_ / f"{k:04d}.csv").exists(): continue
-            while mode != "rehearse" and not here(c): time.sleep(60)          # the download may still be running; parts are fitted as they arrive
-            pd.DataFrame(P.map(one, [(i, str(folder)) for i in c], chunksize=2)).to_csv(P_ / f"{k:04d}.csv", index=False); print("part", k + 1, "of", len(ch), round((time.time() - t) / 60), "min", flush=True)
+    with Pool(WORKERS) as P:
+        while True:                                                           # the download may still be running: any part whose images are all here is fitted, in any order
+            left = [k for k in range(len(ch)) if not (P_ / f"{k:04d}.csv").exists()]
+            if not left: break
+            ready = [k for k in left if mode == "rehearse" or here(ch[k])]
+            if not ready: time.sleep(60); continue
+            for k in ready:
+                pd.DataFrame(P.map(one, [(i, str(folder)) for i in ch[k]], chunksize=2)).to_csv(P_ / f"{k:04d}.csv", index=False); print("part", k + 1, "of", len(ch), "|", len(left) - 1 - ready.index(k), "left |", round((time.time() - t) / 60), "min", flush=True)
     print("FIT DONE", flush=True)                                             # report() refuses nothing here: it reads whatever parts exist, so run it only after FIT DONE
 
 def table(mode):
@@ -127,6 +133,44 @@ def clean(d, T, pre=""):
 def shape(d, pre=""):
     g = lambda k: d[pre + k]
     return (g("pair_minus_ext") > DEXT) & (g("f") >= FMIN) & g("sep").between(*SEP) & (g("rchi_pair") < RCHI) & (g("half_dsep") < DSEP) & (g("half_dpa") < DPA)
+
+# ---------------------------------------------------------------- second computer, completeness
+def compare():
+    """The threshold was fixed on the first computer. Part 1 of the search, fitted there before the move, is compared with this computer's fit of the
+    same 200 sources. Only differences are printed, never a statistic."""
+    a = pd.read_csv(O / "check_first_computer_part1.csv", dtype={"source_id": "int64"}); b = pd.read_csv(O / "parts_search/0000.csv", dtype={"source_id": "int64"}); m = a.merge(b, on="source_id", suffixes=("_a", "_b"))
+    for c in ("half_dsep", "half_dpa", "sh_half_dsep", "sh_half_dpa"):
+        for s in ("_a", "_b"):
+            if c + s not in m: m[c + s] = np.nan
+    ok = m[(m.status_a == "ok") & (m.status_b == "ok")]; rel = lambda c: float(((ok[c + "_a"] - ok[c + "_b"]).abs() / (1 + ok[c + "_a"].abs())).max())
+    A, B = ({p + k: ok[p + k + s] for k in ("stat", "pair_minus_ext", "f", "sep", "rchi_pair", "half_dsep", "half_dpa") for p in ("", "sh_")} for s in ("_a", "_b"))
+    fl = lambda D, p: (D[p + "stat"] > T0) & (D[p + "pair_minus_ext"] > DEXT) & (D[p + "f"] >= FMIN) & D[p + "sep"].between(*SEP) & (D[p + "rchi_pair"] < RCHI) & (D[p + "half_dsep"] < DSEP) & (D[p + "half_dpa"] < DPA)
+    out = dict(sources=len(m), same_status=int((m.status_a == m.status_b).sum()), largest_relative_difference={c: rel(c) for c in ("stat", "sh_stat", "pair_minus_ext", "sep", "f")},
+               flag_differs=int((fl(A, "") != fl(B, "")).sum() + (fl(A, "sh_") != fl(B, "sh_")).sum()))
+    (O / "compare_computers.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+    print("AGREES" if out["flag_differs"] == 0 and out["same_status"] == len(m) and out["largest_relative_difference"]["stat"] < 0.02 else "DIFFERS: stop and report this before going on")
+
+INJ_SEP, INJ_F, INJ_N = (60, 90, 120, 180, 250, 350), (0.03, 0.1, 0.2, 0.4), 200
+def inj(a):
+    """Add a model second point to the real windows, with Poisson noise, and refit from scratch with the same flag (as scripts/image_explore.py)."""
+    i, sep, f, pa, seed, T = a
+    try:
+        d = I.read(IMG / f"{i}.csv"); L = lsf(); W = I.weights(d); _, x, F = I.fit_single(d, L, W); w = sep * np.sin(d["th"]) * np.sin(np.radians(pa)) + sep * np.cos(d["th"]) * np.cos(np.radians(pa))
+        p, _ = L(d, d["x"] - (x + w)[:, None, None]); add = np.clip(p * (F * f / (1 - f))[:, None, None], 0, None); d["y"] = np.where(d["m"], d["y"] + np.random.default_rng(seed).poisson(add), d["y"])
+        r = I.analyse(d, L); o = dict(source_id=i, sep_in=sep, f_in=f, pa_in=pa, **{k: float(r[k]) for k in KEYS}); o["clean"] = False
+        if r["stat"] > T and shape_ok(r): o["half_dsep"], o["half_dpa"] = map(float, halves(d, L)); o["clean"] = bool(o["half_dsep"] < DSEP and o["half_dpa"] < DPA)
+        return o
+    except Exception as e: return dict(source_id=i, sep_in=sep, f_in=f, pa_in=pa, error=str(e)[:60])
+def inject(ids_=None, T=None):
+    if ids_ is None:
+        if (O / "injections.csv").exists(): sys.exit("already run")
+        s = pd.read_csv(O / "search.csv", dtype={"source_id": "int64"}); T = json.loads((O / "thresholds.json").read_text())["threshold"]
+        ids_ = [int(i) for i in s[(s.set == "R") & (s.status == "ok") & ~s.clean & ~s.sh_clean].source_id.sort_values().sample(INJ_N, random_state=SEED + 3)]
+    rng = np.random.default_rng(SEED + 4); jobs = [(i, sep, f, float(rng.uniform(0, 360)), int(rng.integers(1 << 31)), T) for i in ids_ for sep in INJ_SEP for f in INJ_F]
+    with Pool(WORKERS) as P: j = pd.DataFrame(P.map(inj, jobs, chunksize=4))
+    return j
+def inject_report(j):
+    j.to_csv(O / "injections.csv", index=False); t = j.groupby(["sep_in", "f_in"]).clean.mean().unstack().round(2); t.to_csv(O / "injections_table.csv"); print("share of added second points recovered as clean pairs (rows: separation in mas, columns: share of light)"); print(t.to_string())
 
 # ---------------------------------------------------------------- reports
 def report(mode):
@@ -158,3 +202,5 @@ if __name__ == "__main__":
     elif a[0] == "rehearse": fit("rehearse"); report("rehearse")
     elif a[0] == "fit": fit(a[1])
     elif a[0] == "report": report(a[1])
+    elif a[0] == "compare": compare()
+    elif a[0] == "inject": inject_report(inject())

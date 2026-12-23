@@ -22,3 +22,4 @@ results/stage1/fits_*.partial
 !data/census_list.csv
 !data/pair_sets.csv
 results/pairs/parts_*/
+!data/image_lsf.npz

@@ -166,3 +166,14 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - The main download stopped after 760 search sources on a reply from the archive that was cut short (my downloader did not expect a broken line). Fixed
   in `scripts/pair_search.py`: a cut-short reply is asked for again, and a source missing from a reply is asked for alone before "no data" is recorded.
   All 2,260 files already on disk were checked and are complete. Only the download changed; the fit, the rules and the lists are untouched.
+
+## 2026-12-23 — Search moved to a second computer
+- The computer slept with its lid closed for about 22 hours on 21-22 Dec. Requests that failed across the sleep were skipped (792 sources) and the fit,
+  which took parts in order, waited at part 9 for them. Fixed: the fit takes any part whose images are all on disk. No statistic was read.
+- The author then asked for the search to run on another computer. All jobs here were stopped with 8,228 of 23,491 search images on disk and 1,600 sources
+  fitted (8 parts, not read). `run_search.sh` runs download, fit, report (once), automatic checks and the completeness test there, and sends the results back.
+- Added to the repository for that: the point profile `data/image_lsf.npz` (sha256 350aeed8bbd63c97..., unchanged since the one-source test), and the first
+  computer's fit of part 1 (`results/pairs/check_first_computer_part1.csv`). The second computer refits everything and must reproduce part 1
+  (`pair_search.py compare`, differences only) before it goes on, because the threshold was fixed here.
+- Also added before the search report exists: worker count setting, the completeness step named in the rules (`pair_search.py inject`; 200 sources, each with
+  all 24 combinations, seeds fixed), tested on one calibration source. `src/imgfit.py`, the rules, the lists and the threshold are untouched.

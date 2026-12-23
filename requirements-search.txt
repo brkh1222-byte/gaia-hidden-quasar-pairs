@@ -1,0 +1,8 @@
+# Only what the blind epoch-image search needs (scripts/pair_search.py, scripts/pair_checks.py). Same versions as requirements.txt, Python 3.11.
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.1
+astropy==8.0.3
+astroquery==0.4.11
+pyvo==1.10.0
+requests==2.34.2

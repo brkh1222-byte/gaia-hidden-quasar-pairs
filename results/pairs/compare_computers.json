@@ -1,0 +1,12 @@
+{
+ "sources": 200,
+ "same_status": 200,
+ "largest_relative_difference": {
+  "stat": 0.0,
+  "sh_stat": 0.0,
+  "pair_minus_ext": 0.0,
+  "sep": 0.0,
+  "f": 0.0
+ },
+ "flag_differs": 0
+}

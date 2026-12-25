@@ -1,0 +1,27 @@
+{
+ "threshold": 100.0,
+ "listed": 23491,
+ "fitted": 23299,
+ "status": {
+  "ok": 23299,
+  "too few visits": 192
+ },
+ "clean_real": 122,
+ "clean_shuffled": 1,
+ "p_real_over_shuffled": 1.1660903960157092e-35,
+ "extended": 62,
+ "by_set": {
+  "H": {
+   "fitted": 9307,
+   "clean_real": 118,
+   "clean_shuffled": 1,
+   "extended": 53
+  },
+  "R": {
+   "fitted": 13992,
+   "clean_real": 4,
+   "clean_shuffled": 0,
+   "extended": 9
+  }
+ }
+}

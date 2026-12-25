@@ -1,0 +1,32 @@
+{
+ "searched": 23299,
+ "hidden_candidates": 65,
+ "hidden_H": 64,
+ "hidden_R": 1,
+ "fields_with_survey": 271,
+ "density_G20_5_gaia": 5394.79552851443,
+ "density_r20_5_survey": 4795.203359207843,
+ "density_r22_survey": 8273.355517759284,
+ "as_written": {
+  "candidates_estimated": 65,
+  "not_estimated": 0,
+  "expected": 315.22192768505914,
+  "poisson_p": 1.0,
+  "mark2_met": false
+ },
+ "set_R": {
+  "fitted": 13992,
+  "hidden": 1,
+  "rate": 7.14694110920526e-05,
+  "low95": 1.8094471897273239e-06,
+  "high95": 0.0003981370252457795
+ },
+ "exploratory": {
+  "chance_per_source": 0.0004246486048998114,
+  "set_R_expected": 5.941683279758161,
+  "set_R_p": 0.9973723970644757,
+  "set_H_expected_if_like_R": 3.952204565802545,
+  "set_H_upper_all_parent_chance": 192.24572109518752,
+  "set_H_p_against_upper": 1.0
+ }
+}

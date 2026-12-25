@@ -177,3 +177,12 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
   (`pair_search.py compare`, differences only) before it goes on, because the threshold was fixed here.
 - Also added before the search report exists: worker count setting, the completeness step named in the rules (`pair_search.py inject`; 200 sources, each with
   all 24 combinations, seeds fixed), tested on one calibration source. `src/imgfit.py`, the rules, the lists and the threshold are untouched.
+
+## 2026-12-26 — Blind epoch-image search finished: Mark 1 met, Mark 2 not met
+- Run on the second computer, 23-25 Dec. 122 clean pairs against 1 with shuffled angles; 65 hidden candidates. `notes/pair_results.md`.
+- Chance-star expectation as written: 315, so no evidence for hidden pairs beyond chance stars. The formula over-counts; a direct estimate, labelled
+  exploratory, also shows no excess. Its open choices were committed (1bdac8e) before the checked list was read.
+- A gap in the rules: Set H was selected from 476,567 quasars by a number that a chance star can raise, so its chance rate is not that of a random sample.
+- Hand checks: 15 of 65 have a noted doubt, 9 of them galaxies with false Gaia redshifts near 4-6. SIMBAD still down.
+- The automatic checks failed twice on archive errors and were rerun with patient retries; queries and rules unchanged.
+- `paper/`, README and the web page are not updated yet: left to the author.

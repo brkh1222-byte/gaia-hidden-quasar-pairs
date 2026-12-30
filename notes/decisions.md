@@ -186,3 +186,13 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - Hand checks: 15 of 65 have a noted doubt, 9 of them galaxies with false Gaia redshifts near 4-6. SIMBAD still down.
 - The automatic checks failed twice on archive errors and were rerun with patient retries; queries and rules unchanged.
 - `paper/`, README and the web page are not updated yet: left to the author.
+
+## 2026-12-30 — Paper rewritten, blind search added
+- At the author's request `paper/main.tex` follows the shorter, plainer style of the author's own revisions. New title. The blind search is now in it
+  (Sec. 3.5, 3.6, Fig. 3 from `paper/fig_blind.py`). The census table and the scan-search figure were cut; they remain in `notes/` and `paper/fig2.pdf`.
+- New exploratory numbers, from the tables in `results/pairs/`: 23 of the 45 pairs with a second Gaia entry have a Gaia separation, median absolute
+  difference 2.7 mas. 2447877169671787904 (SDSS J0002-0343) is the only one of the 65 with a share above 0.3; chance stars 0.24 among 23,299 fitted,
+  scaled to 4.9 among 476,567. Four of the six hidden sources of the scan-direction search are clean pairs in the blind search.
+- Novelty check repeated 30 Dec (arXiv listing and web search): no blind search of quasars in DR4 epoch images found. New and now cited: Marquart
+  arXiv:2612.32202 (stars, G < 13), Tao arXiv:2612.44364 (one known pair, 0.458 arcsec). Also added: Hernandez, Cooper, Ziegler.
+- SIMBAD still down (CDS 404, Harvard 503). The author's review is still open; the "not yet reviewed" line stays until then.

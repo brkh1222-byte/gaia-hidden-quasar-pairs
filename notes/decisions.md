@@ -196,3 +196,6 @@ Result in `notes/scan_results.md`: 56 flagged against 24 by chance (mark 1 met),
 - Novelty check repeated 30 Dec (arXiv listing and web search): no blind search of quasars in DR4 epoch images found. New and now cited: Marquart
   arXiv:2612.32202 (stars, G < 13), Tao arXiv:2612.44364 (one known pair, 0.458 arcsec). Also added: Hernandez, Cooper, Ziegler.
 - SIMBAD still down (CDS 404, Harvard 503). The author's review is still open; the "not yet reviewed" line stays until then.
+
+## 2027-01-02 — Author's review
+- The author confirmed having read the paper in full and approved it for Zenodo (10.5281/zenodo.25487739). The "not yet reviewed" line was removed; nothing else in the text changed.

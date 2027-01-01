@@ -17,7 +17,7 @@ Gaia sees a close pair as one blended dot at its brightness-weighted centre. Whe
 - Scan-direction search of 452,722 quasar candidates: rules in `notes/scan_rules.md`, public before the data were downloaded; run once on 20 Dec. 56 sources flagged against 24 expected by chance, so the signal is real, but it mostly marks doubles that Gaia or ground images already separate. For hidden, verified quasars it finds 6 against 4 by chance: no excess. Result: `notes/scan_results.md`.
 - Image test of the flagged census source: rules in `notes/image_rules.md`, public before the fit; run once on 21 Dec. Gaia DR4 2343526055836615168 is two compact points 118 mas apart, with 39% of the light in the fainter one. Its Gaia spectrum looks like a quasar near redshift 2.57. It is a **candidate**: it could be two quasars, a lensed quasar, or a quasar with a star in front, and needs spectra of both points. Result: `notes/image_results.md`.
 - Blind epoch-image search of 23,491 quasar candidates: rules in `notes/pair_rules.md`, public before the download; run once, 23-25 Dec. 122 clean pairs against 1 with shuffled scan angles, so the method works; 65 hidden candidates, no more than chance stars can explain. Result in `notes/pair_results.md`.
-- Paper: `paper/main.tex`, AI-drafted, not yet reviewed by the author. The search above replaced Stages 2 to 5 of the first plan.
+- Paper: `paper/main.tex`, AI-drafted, read and approved by the author on 2 Jan 2027. The search above replaced Stages 2 to 5 of the first plan.
 
 ## Layout
 
